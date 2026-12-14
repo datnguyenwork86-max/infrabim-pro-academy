@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraBIM Pro Academy v3.0 — Nền tảng Tự Học Revit Cầu Đường, 3D IFC 4.3, Dynamo & Kết Cấu</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234338CA'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 40h40M18 40V26c6-6 22-6 28 0v14M32 22v18' stroke='%23fff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- TOP HEADER & GLOBAL NAVIGATION -->
+    <header id="app-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-2 sm:px-5 py-2 flex items-center justify-between gap-1 sm:gap-2">
+        <div class="flex items-center gap-1 sm:gap-2.5 min-w-0">
+            <button id="mobile-menu-btn" onclick="toggleCourseSidebar()" class="hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0" aria-label="Mở danh mục bài học">
+                <i class="fa-solid fa-bars text-sm sm:text-lg"></i>
+            </button>
+            <button type="button" onclick="openGlobalView('library')" class="flex items-center gap-1.5 sm:gap-2 cursor-pointer group min-w-0 text-left" aria-label="Về trang chủ InfraBIM Pro">
+                <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-gradient-to-br from-slate-900 via-indigo-700 to-teal-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                    <i class="fa-solid fa-layer-group text-xs sm:text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                        <span class="font-extrabold text-[13px] sm:text-base tracking-tight text-slate-900 whitespace-nowrap">
+                            Infra<span class="text-indigo-600">BIM</span><span class="hidden sm:inline"> Pro</span> <span class="hidden sm:inline text-xs font-bold text-teal-600">v3.0</span>
+                        </span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 hidden xl:block truncate">Revit Cầu Đường · Dynamo Hạ tầng · pyRevit API · BIM Coordinator · Building · IFC 4.3</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Global Nav & Tools -->
+        <nav class="flex items-center gap-1 sm:gap-2 shrink-0" aria-label="Điều hướng chính">
+            <button onclick="openSearchModal()" class="px-1.5 sm:px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition-colors" title="Tìm kiếm bài học & từ điển (Ctrl+K)" aria-label="Tìm nhanh bài học">
+                <i class="fa-solid fa-magnifying-glass text-indigo-600"></i>
+                <span class="hidden md:inline">Tìm nhanh</span>
+                <kbd class="hidden lg:inline px-1.5 py-0.5 text-[10px] font-mono bg-white rounded border border-slate-200 text-slate-500">Ctrl+K</kbd>
+            </button>
+
+            <button onclick="openGlobalView('library')" id="gnav-library" class="gnav-btn px-1.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5 transition-colors" aria-label="Thư viện khóa học">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span class="hidden sm:inline">Thư viện</span>
+            </button>
+            <button onclick="openGlobalView('hub')" id="gnav-hub" class="gnav-btn px-1.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition-colors" aria-label="Bảng điểm toàn hệ thống">
+                <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+                <span class="hidden sm:inline">Bảng điểm</span>
+            </button>
+            <button onclick="openGlobalView('admin')" id="gnav-admin" class="gnav-btn hidden px-1.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition-colors" aria-label="Quản trị hệ thống">
+                <i class="fa-solid fa-users-gear text-rose-600"></i>
+                <span class="hidden sm:inline">Quản trị</span>
+            </button>
+
+            <button onclick="toggleDarkMode()" id="dark-toggle-btn" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs transition-colors" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng hoặc Tối">
+                <i id="dark-toggle-icon" class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Overall Progress -->
+            <div class="hidden xl:flex items-center gap-2 text-xs bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <span class="text-slate-500">Tiến độ:</span>
+                <span id="global-pct" class="font-bold text-indigo-600">0%</span>
+                <span id="global-cnt" class="text-slate-400">(0/76)</span>
+                <div class="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="global-bar" class="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-rose-500 transition-all duration-500" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Guest Login Button (Visible when not logged in) -->
+            <button id="guest-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                <i class="fa-solid fa-right-to-bracket"></i> <span class="hidden xs:inline sm:inline">Đăng nhập</span>
+            </button>
+
+            <!-- Current User Pill & Logout (Visible when logged in) -->
+            <div id="user-pill" class="hidden flex items-center gap-1 pl-1 pr-1 py-0.5 sm:py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs">
+                <span id="user-avatar" class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">?</span>
+                <span id="user-name-label" class="hidden md:inline font-bold text-slate-800 max-w-[110px] truncate">Học viên</span>
+                <button onclick="logoutUser()" class="p-1 sm:p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-white transition-colors" title="Đăng xuất" aria-label="Đăng xuất tài khoản">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Toast Thông báo -->
+    <div id="toast" class="fixed top-20 right-5 z-50 transform -translate-y-4 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white shadow-xl border border-slate-700 text-xs sm:text-sm font-medium max-w-md">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">Thông báo</span>
+        </div>
+    </div>
+
+    <!-- AUTH LOGIN MODAL (Dismissible — Guests can explore Landing + 3 Free Preview Lessons + Bridge Simulator!) -->
+    <div id="auth-gate" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeLoginModal()">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden my-auto">
+            <div class="p-6 bg-slate-900 text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 blueprint-grid pointer-events-none"></div>
+                <div class="relative z-10 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
+                            <span class="font-extrabold text-lg tracking-tight">Infra<span class="text-indigo-400">BIM</span> Pro</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="auth-mode-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Local Mode</span>
+                            <button onclick="closeLoginModal()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs" title="Đóng" aria-label="Đóng cửa sổ đăng nhập"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-extrabold pt-1">Đăng nhập Hệ thống Đào tạo</h2>
+                    <p class="text-xs text-slate-300">Mở khóa trọn bộ 6 khóa học · 76 bài thực chiến BIM Cầu Đường, Dynamo, pyRevit &amp; OpenBIM IFC 4.3.</p>
+                </div>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+                <div id="login-reason-banner" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold leading-relaxed"></div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email đăng nhập</label>
+                    <input id="login-email" type="email" required placeholder="Nhập email đăng nhập..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+                <button type="submit" id="login-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập ngay
+                </button>
+                <div id="demo-quick-login" class="pt-3 border-t border-slate-100 text-center space-y-2">
+                    <p class="text-[11px] text-slate-500">Chưa có tài khoản? Liên hệ Giảng viên để nhận <strong>Link kích hoạt tài khoản</strong>, hoặc trải nghiệm trước 8 bài học thử miễn phí trải đều 6 khóa:</p>
+                    <button type="button" onclick="closeLoginModal(); enterCourse('bridge', '2.0', 'lecture')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+                        <i class="fa-solid fa-unlock mr-1"></i> Vào Học thử Miễn phí ngay (Bài 2.0)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Phóng to Sơ đồ Kỹ thuật SVG (Lightbox Zoom & Pan) -->
+    <div id="svg-lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeSvgLightbox()">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-magnifying-glass-plus text-teal-400"></i>
+                    <span id="svg-lightbox-caption" class="text-xs sm:text-sm font-extrabold truncate">Sơ đồ kỹ thuật</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="zoomSvgLightbox(-0.2)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" aria-label="Thu nhỏ sơ đồ">-</button>
+                    <span id="svg-zoom-pct" class="font-mono text-xs px-2 text-amber-300 font-bold">100%</span>
+                    <button onclick="zoomSvgLightbox(0.2)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" aria-label="Phóng to sơ đồ">+</button>
+                    <button onclick="zoomSvgLightbox(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Reset</button>
+                    <button onclick="closeSvgLightbox()" class="ml-1 w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center" aria-label="Đóng cửa sổ phóng to sơ đồ"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div id="svg-lightbox-stage" class="flex-1 overflow-auto p-6 tech-paper-grid min-h-[380px] bg-white"></div>
+        </div>
+    </div>
+
+    <!-- Modal Chứng Chỉ Hoàn Thành Khóa Học v3.0 (SHA-256 Verified + PNG + LinkedIn) -->
+    <div id="cert-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeCertModal()">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
+            <div id="cert-printable" class="p-6 sm:p-9 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white relative border-8 border-double border-amber-400/70 overflow-y-auto">
+                <div class="text-center space-y-3.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-widest">
+                        <i class="fa-solid fa-award"></i> InfraBIM Pro Academy v3.0 · SHA-256 Verified
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300 uppercase">Chứng Nhận Hoàn Thành</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">Chứng nhận học viên / This certifies that</p>
+                    <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-white border-b border-amber-400/40 pb-2 inline-block px-6">Học viên</div>
+                    <p class="text-xs sm:text-sm text-slate-300">đã hoàn thành xuất sắc chương trình đào tạo chuyên sâu chuẩn ISO 19650 &amp; LOD 400</p>
+                    <div id="cert-course-title" class="text-base sm:text-lg font-bold text-teal-300 max-w-lg mx-auto"></div>
+                    <div class="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300 border-t border-white/10">
+                        <div><div class="text-slate-400">Ngày cấp</div><div id="cert-date" class="font-mono font-bold text-white mt-0.5"></div></div>
+                        <div><div class="text-slate-400">Điểm nghiệm thu</div><div id="cert-score-val" class="font-mono font-bold text-emerald-300 mt-0.5">95/100</div></div>
+                        <div><div class="text-slate-400">Mã xác thực (SHA-256)</div><div id="cert-code" class="font-mono font-bold text-amber-300 mt-0.5 break-all"></div></div>
+                    </div>
+                    <div class="pt-2 text-[10px] font-mono text-slate-400 truncate max-w-full" id="cert-verify-link-preview"></div>
+                </div>
+            </div>
+            <div class="p-3.5 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0 border-t border-slate-200">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="downloadCertificatePNG()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-image"></i> Tải PNG</button>
+                    <button onclick="copyCertVerifyLink()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-shield-check"></i> Copy Link Xác thực</button>
+                    <button onclick="copyLinkedInCredential()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-brands fa-linkedin"></i> LinkedIn</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> In / PDF</button>
+                    <button onclick="closeCertModal()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tra cứu & Xác thực Chứng chỉ Công khai (?verify=...) -->
+    <div id="cert-verify-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeCertVerifyModal()">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden border border-slate-200">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-certificate"></i></div>
+                    <div>
+                        <div class="text-sm font-extrabold">Cổng Tra Cứu &amp; Xác Thực Chứng Chỉ v3.0</div>
+                        <div class="text-[11px] text-slate-400">Kiểm định chữ ký số SHA-256 dành cho Nhà tuyển dụng &amp; LinkedIn</div>
+                    </div>
+                </div>
+                <button onclick="closeCertVerifyModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Đóng tra cứu chứng chỉ"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="flex gap-2">
+                    <input id="cert-verify-input" type="text" placeholder="Dán mã INFRA-V3-... hoặc Link ?verify=..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:border-indigo-500">
+                    <button onclick="verifyCertificateInput()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold whitespace-nowrap"><i class="fa-solid fa-magnifying-glass mr-1"></i> Xác thực</button>
+                </div>
+                <div id="cert-verify-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Trình Xem 3D BIM & Bộ Kiểm Định IFC 4.3 / DXF Trực Tiếp (v3.0) -->
+    <div id="bim3d-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4" onclick="if(event.target===this) close3DBimViewer()">
+        <div class="bg-slate-900 rounded-3xl border border-slate-700 shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden">
+            <!-- Top Toolbar -->
+            <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div>
+                    <div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">Trình Xem 3D BIM &amp; Kiểm Định IFC 4.3 / DXF <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">v3.0</span></div>
+                        <div class="text-[10px] text-slate-400">Xoay 360° · X-Ray Bê tông · Mô phỏng 4D · Click soi thuộc tính IFC 4.3 · Nạp file .ifc / .dxf thật</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button data-preset="ho_voi" onclick="switch3DBimPreset('ho_voi')" class="bim3d-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Cầu Hố Voi (1×33m)</button>
+                    <button data-preset="cantilever" onclick="switch3DBimPreset('cantilever')" class="bim3d-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200">Cầu Đúc Hẫng + PT</button>
+                    <button data-preset="vnc_tw01" onclick="switch3DBimPreset('vnc_tw01')" class="bim3d-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200">Tháp VNC-TW01</button>
+                    <button onclick="close3DBimViewer()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center ml-1" aria-label="Đóng trình xem 3D"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Main Workspace -->
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
+                <!-- Left: 3D Interactive Viewport + Controls -->
+                <div class="lg:col-span-8 flex flex-col min-h-[280px] relative bg-slate-900">
+                    <canvas id="bim3d-canvas" class="flex-1 w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+                    <!-- Bottom Control Bar -->
+                    <div class="px-3 py-2.5 bg-slate-950/95 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-200">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="set3DCameraView('iso')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold">3D</button>
+                            <button onclick="set3DCameraView('top')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold">Mặt bằng</button>
+                            <button onclick="set3DCameraView('front')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold">Mặt đứng</button>
+                            <button onclick="set3DCameraView('side')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold">Mặt cắt</button>
+                            <button id="bim3d-xray-btn" onclick="toggle3DXRay()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold"><i class="fa-solid fa-eye mr-1"></i>X-Ray</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="bim3d-play4d-btn" onclick="toggle3DPlay4D()" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold flex items-center gap-1"><i class="fa-solid fa-play"></i> Chạy 4D</button>
+                            <input id="bim3d-phase-slider" type="range" min="1" max="5" value="5" oninput="set3DPhase4D(this.value)" class="w-24 accent-teal-400">
+                            <span id="bim3d-phase-label" class="font-mono font-bold text-teal-300 w-16">Phase 5/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: BIM Properties Inspector + File Upload + DXF/IFC Audit -->
+                <div class="lg:col-span-4 bg-white border-l border-slate-200 p-4 overflow-y-auto space-y-4">
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Lọc Phân hệ 3D (Categories)</div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('pile', this.checked)" class="accent-indigo-600"> Cọc/Móng</label>
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('sub', this.checked)" class="accent-teal-600"> Mố/Trụ/Lõi</label>
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('bearing', this.checked)" class="accent-amber-600"> Gối/PT/TG</label>
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('girder', this.checked)" class="accent-indigo-600"> Dầm</label>
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('deck', this.checked)" class="accent-sky-600"> BMC/Sàn</label>
+                            <label class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1 cursor-pointer"><input type="checkbox" checked onchange="toggle3DCatFilter('geo', this.checked)" class="accent-amber-700"> Địa tầng</label>
+                        </div>
+                    </div>
+
+                    <div id="bim3d-inspector" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"></div>
+
+                    <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2.5 text-xs">
+                        <div class="font-extrabold text-indigo-900 flex items-center gap-1.5"><i class="fa-solid fa-file-shield"></i> Kiểm định File .IFC (IDS 1.0) &amp; Xem .DXF thật</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="runSampleIFC43AuditIn3D()" class="px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px]">Chạy Audit IFC 4.3 mẫu</button>
+                            <button onclick="previewCourseDXFIn3D('bridge','2.7')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px]">Xem DXF Dầm I33</button>
+                            <button onclick="previewCourseDXFIn3D('pyrevit','1.2')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px]">Xem DXF 28 Cọc</button>
+                        </div>
+                        <label class="block w-full text-center py-2 px-3 rounded-xl border-2 border-dashed border-indigo-300 bg-white hover:bg-indigo-50 cursor-pointer font-bold text-indigo-700 text-[11px]">
+                            <i class="fa-solid fa-upload mr-1"></i> Tải lên file .ifc hoặc .dxf từ máy của bạn
+                            <input type="file" accept=".ifc,.dxf" class="hidden" onchange="handle3DFileUpload(event)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tìm kiếm Toàn cục (Global Search) -->
+    <div id="search-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-start justify-center pt-16 p-4" onclick="if(event.target===this) closeSearchModal()">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden">
+            <div class="p-3.5 border-b border-slate-200 flex items-center gap-2.5">
+                <i class="fa-solid fa-magnifying-glass text-indigo-600"></i>
+                <input id="global-search-input" type="text" oninput="runGlobalSearch()" placeholder="Tìm bài học, Đá kê gối, InfraWorks, Dynamo, Cầu thép, Cống hộp, IFC 4.3, Coupler..." class="flex-1 text-sm bg-transparent focus:outline-none">
+                <button onclick="closeSearchModal()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 text-xs font-mono" aria-label="Đóng tìm kiếm">ESC</button>
+            </div>
+            <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-3 space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- Modal Xem Trước Nội Dung File INPUT -->
+    <div id="file-preview-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="if(event.target===this) closeFilePreview()">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <i class="fa-solid fa-file-code text-emerald-400"></i>
+                    <span id="modal-file-name" class="font-mono text-xs sm:text-sm font-bold truncate">filename</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="modal-download-btn" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Tải về máy</button>
+                    <button onclick="closeFilePreview()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Đóng cửa sổ xem trước file"><i class="fa-solid fa-xmark text-base"></i></button>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-950 overflow-auto flex-1">
+                <pre id="modal-file-content" class="font-mono text-xs text-emerald-300 leading-relaxed whitespace-pre"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 1: TRANG CHỦ & THƯ VIỆN 6 KHÓA HỌC (PUBLIC LANDING + FREE PREVIEW) -->
+    <section id="view-library" class="global-view flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24 space-y-7">
+        <!-- Hero Banner v2.5 -->
+        <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-6 sm:p-9 shadow-lg">
+            <div class="absolute inset-0 opacity-20 blueprint-grid pointer-events-none"></div>
+            <div class="relative z-10 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-indigo-200">
+                        <i class="fa-solid fa-route text-amber-400"></i> Lộ trình Thực chiến 20+ Năm Kinh nghiệm Kết Cấu Cầu Đường &amp; Building
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold">
+                        ★ Phiên bản v3.0 · 6 Khóa · 76 Bài · 3D IFC 4.3 Viewer · Chứng chỉ SHA-256
+                    </span>
+                </div>
+                <div class="max-w-4xl space-y-3">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Tự học <span class="text-teal-400">Revit Cầu Đường</span>, <span class="text-purple-400">Dynamo Hạ tầng</span>, <span class="text-indigo-400">pyRevit API</span>, <span class="text-amber-400">BIM Coordinator</span> &amp; <span class="text-rose-400">OpenBIM IFC 4.3</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Hệ thống <strong class="text-white"><span id="hero-course-count">6</span> khóa học</strong> với <strong class="text-white"><span id="hero-lesson-count">76</span> bài giảng thực chiến</strong> &amp; <strong class="text-amber-300"><span id="hero-quiz-count">228</span> câu hỏi kỹ thuật phân bậc</strong> trên <strong>5 Bộ Hồ sơ Dự án thật &amp; Chuẩn Quốc tế</strong>: Cầu Hố Voi (1×33m), Cầu Suối Chợ N2 (3 nhịp có Trụ T1–T2), Cầu Dầm Thép FHWA, buildingSMART IFC 4.3 &amp; Tháp VNC-TW01 / Autodesk Snowdon Towers.
+                    </p>
+                </div>
+
+                <!-- Hero CTAs -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button id="hero-primary-cta" onclick="openHeroPrimaryAction()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-play"></i> <span id="hero-primary-cta-text">Học thử Miễn phí 6 Khóa (Mở ngay Bài 2.0)</span>
+                    </button>
+                    <button onclick="open3DBimViewer('ho_voi')" class="px-4 py-3 rounded-2xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/40 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-cubes text-teal-300"></i> Trình xem 3D Cầu &amp; IFC 4.3
+                    </button>
+                    <button onclick="openBridgeSimulatorPreview()" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-flask text-amber-300"></i> Bridge Simulator Pro (5 Công cụ)
+                    </button>
+                    <button onclick="downloadCleanStarterPackZip()" class="px-4 py-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-file-zipper text-amber-300"></i> Tải Starter Pack (.zip sạch)
+                    </button>
+                </div>
+
+                <!-- 6-Course KPI Strip (Uniform height) -->
+                <div class="pt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px] font-semibold">
+                    <div class="px-2.5 py-2 rounded-xl bg-teal-500/20 border border-teal-400/30 text-teal-200 flex items-center justify-center text-center">K2: Cầu Đường (<span id="hero-bridge-count">22</span>)</div>
+                    <div class="px-2.5 py-2 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-200 flex items-center justify-center text-center">K5: Dynamo (10)</div>
+                    <div class="px-2.5 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-center">K1: pyRevit API (12)</div>
+                    <div class="px-2.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-200 flex items-center justify-center text-center">K3: Coordinator (12)</div>
+                    <div class="px-2.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-200 flex items-center justify-center text-center">K4: Building (12)</div>
+                    <div class="px-2.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-200 flex items-center justify-center text-center">K6: IFC 4.3 (8)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Career & Learning Path Selector -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600"><i class="fa-solid fa-compass mr-1"></i> Định hướng Tự học Cá nhân hóa</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Chọn trình độ hiện tại của bạn để xem lộ trình ưu tiên:</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="selectCareerTrack('starter')" data-track="starter" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs">1. Mới học Revit Cầu Đường</button>
+                    <button onclick="selectCareerTrack('transition')" data-track="transition" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">2. Từ Dân dụng → Cầu Đường &amp; Dynamo</button>
+                    <button onclick="selectCareerTrack('lead')" data-track="lead" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">3. Senior → Coordinator &amp; IFC 4.3</button>
+                </div>
+            </div>
+            <div id="career-path-body" class="space-y-3 pt-2 border-t border-slate-100"></div>
+        </div>
+
+        <!-- Filter Pills (6 Courses) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="lib-filter-all" onclick="filterLibrary('all')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs" data-f="all">Tất cả (6 Khóa · 76 Bài)</button>
+                <button onclick="filterLibrary('bridge')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-teal-50 text-slate-700 border border-slate-200" data-f="bridge">Revit Cầu Đường</button>
+                <button onclick="filterLibrary('dynamo')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-purple-50 text-slate-700 border border-slate-200" data-f="dynamo">Dynamo Cầu Đường</button>
+                <button onclick="filterLibrary('pyrevit')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200" data-f="pyrevit">pyRevit API</button>
+                <button onclick="filterLibrary('advanced_infra')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 border border-slate-200" data-f="advanced_infra">Cầu Đặc Biệt &amp; IFC 4.3</button>
+                <button onclick="filterLibrary('coord')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-amber-50 text-slate-700 border border-slate-200" data-f="coord">BIM Coordinator</button>
+                <button onclick="filterLibrary('building')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-sky-50 text-slate-700 border border-slate-200" data-f="building">Kết cấu Building</button>
+            </div>
+        </div>
+
+        <!-- 6 Course Cards Grid -->
+        <div id="library-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- VIEW 2: KHÔNG GIAN HỌC TẬP (COURSE PLAYER) -->
+    <section id="view-course" class="global-view hidden flex-1 max-w-[1540px] w-full mx-auto flex relative">
+        <div id="sidebar-backdrop" onclick="toggleCourseSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+        <!-- Left Accordion Sidebar -->
+        <aside id="course-sidebar" class="fixed lg:sticky top-[57px] left-0 z-30 h-[calc(100vh-57px)] w-80 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
+            <div class="p-3.5 border-b border-slate-100 bg-slate-50/90 space-y-2.5">
+                <button onclick="openGlobalView('library')" class="text-xs font-bold text-slate-600 hover:text-indigo-600 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại Thư viện 6 Khóa học
+                </button>
+                <div>
+                    <div id="sb-course-badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-1">KHÓA HỌC</div>
+                    <h2 id="sb-course-title" class="text-xs font-extrabold text-slate-900 leading-snug"></h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="sb-course-bar" class="h-full bg-indigo-600 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                    <span id="sb-course-pct" class="text-[11px] font-bold text-slate-600">0%</span>
+                </div>
+                <!-- Sidebar Quick Filters -->
+                <div id="sb-filter-bar" class="flex flex-wrap gap-1 pt-0.5"></div>
+            </div>
+
+            <div id="sb-modules-list" class="flex-1 overflow-y-auto p-2.5 space-y-2"></div>
+
+            <div class="p-2.5 border-t border-slate-200 bg-slate-50 space-y-1.5">
+                <button onclick="switchCourseSubView('overview')" id="sb-btn-overview" class="w-full px-3 py-2 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200 text-left flex items-center gap-2.5 transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <div class="min-w-0"><div class="text-xs font-extrabold text-amber-950 truncate">Tổng Quan &amp; Lộ Trình</div><div class="text-[10px] text-amber-800 truncate">Mục tiêu &amp; Đúc kết Module</div></div>
+                </button>
+                <button onclick="switchCourseSubView('project')" id="sb-btn-project" class="w-full px-3 py-2 rounded-xl bg-teal-50/70 hover:bg-teal-100/70 border border-teal-200 text-left flex items-center gap-2.5 transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-folder-open"></i></span>
+                    <div class="min-w-0"><div class="text-xs font-extrabold text-teal-900 truncate">Hồ Sơ Dự Án Chuẩn</div><div id="sb-project-sub" class="text-[10px] text-teal-700 truncate">5 Bộ Dự Án Thật &amp; Mở</div></div>
+                </button>
+                <button onclick="switchCourseSubView('sandbox')" id="sb-btn-sandbox" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-left flex items-center gap-2.5 transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-flask"></i></span>
+                    <div class="min-w-0"><div class="text-xs font-bold text-slate-800 truncate">Phòng Mô Phỏng (Sandbox)</div><div id="sb-sandbox-sub" class="text-[10px] text-slate-500 truncate">Công cụ tính toán kỹ sư</div></div>
+                </button>
+                <button onclick="switchCourseSubView('reference')" id="sb-btn-ref" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-left flex items-center gap-2.5 transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-bookmark"></i></span>
+                    <div class="min-w-0"><div class="text-xs font-bold text-slate-800 truncate">Từ điển &amp; Tài liệu Tra cứu</div><div id="sb-ref-sub" class="text-[10px] text-slate-500 truncate">Chuẩn &amp; Công thức</div></div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Course Area -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24">
+
+            <!-- SUB-VIEW A: LESSON CONTENT -->
+            <div id="csub-lesson" class="csub-panel max-w-5xl mx-auto space-y-5">
+                <!-- Guest Free Preview Callout -->
+                <div id="guest-preview-banner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-unlock-keyhole text-amber-300"></i>
+                        <span><strong>Chế độ Học thử Miễn phí:</strong> Bạn đang trải nghiệm bài học mở khóa miễn phí (8 bài trải đều đủ 6 khóa &amp; Bridge Simulator). Đăng nhập để mở khóa trọn bộ 76 bài!</span>
+                    </div>
+                    <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl bg-white text-teal-800 font-extrabold hover:bg-amber-50 shrink-0">Đăng nhập mở khóa</button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="les-mod-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">MODULE 1</span>
+                            <span id="les-id-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-mono text-xs font-bold">BÀI 2.0</span>
+                            <span id="les-status-badge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">Đang học</span>
+                            <span id="les-score-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="stepLesson(-1)" id="btn-prev-les" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold disabled:opacity-40"><i class="fa-solid fa-chevron-left mr-1"></i> Trước</button>
+                            <button onclick="stepLesson(1)" id="btn-next-les" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40">Tiếp <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                        </div>
+                    </div>
+
+                    <h1 id="les-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"></h1>
+                    <p id="les-subtitle" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+
+                    <!-- Revit / Tool Shortcut Cheatsheet Bar -->
+                    <div id="les-shortcuts-bar" class="mt-3 flex flex-wrap items-center gap-1.5"></div>
+
+                    <!-- 4 Lesson Tabs (Single row on Desktop) -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <button onclick="switchLessonTab('lecture')" id="ltab-lecture" class="ltab-btn px-3 py-2 rounded-xl text-xs sm:text-[13px] font-semibold bg-indigo-600 text-white shadow-xs flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-book-open"></i> 1. Bài giảng &amp; Sơ đồ</button>
+                        <button onclick="switchLessonTab('video')" id="ltab-video" class="ltab-btn px-3 py-2 rounded-xl text-xs sm:text-[13px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-circle-play"></i> 2. Slide &amp; Video VN</button>
+                        <button onclick="switchLessonTab('practice')" id="ltab-practice" class="ltab-btn px-3 py-2 rounded-xl text-xs sm:text-[13px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-file-arrow-up"></i> 3. Thực hành (INPUT/SUBMIT)</button>
+                        <button onclick="switchLessonTab('minilab')" id="ltab-minilab" class="ltab-btn px-3 py-2 rounded-xl text-xs sm:text-[13px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-sliders"></i> 4. Mini Lab</button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: BÀI GIẢNG, SƠ ĐỒ, PITFALLS & MINI QUIZ (3 CÂU) -->
+                <div id="panel-lecture" class="ltab-panel space-y-5">
+                    <!-- Jump-to-Section Quick Navigation Bar -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-white/90 rounded-2xl border border-slate-200 px-3.5 py-2 text-[11px] font-bold text-slate-600">
+                        <span class="text-slate-400 mr-1"><i class="fa-solid fa-signs-post"></i> Nhảy nhanh:</span>
+                        <button onclick="jumpToLessonSection('sec-compare')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700">So sánh</button>
+                        <button onclick="jumpToLessonSection('sec-svg')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700">Sơ đồ SVG</button>
+                        <button onclick="jumpToLessonSection('sec-theory')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700">Quy trình thực chiến</button>
+                        <button onclick="jumpToLessonSection('sec-pitfall')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 hover:text-amber-800">Lỗi hiện trường</button>
+                        <button onclick="jumpToLessonSection('sec-snippet')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800">Chuẩn / Code</button>
+                        <button onclick="jumpToLessonSection('sec-quiz')" class="jump-pill px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700">Quiz (3 câu)</button>
+                    </div>
+
+                    <!-- Project Continuity Banner -->
+                    <div id="lec-project-ctx" class="rounded-2xl border border-teal-200 bg-teal-50/50 p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span id="ctx-proj-code" class="px-2.5 py-0.5 rounded-md bg-teal-600 text-white font-mono text-[11px] font-extrabold">HTC-CAUHOVOI</span>
+                                <span class="text-xs font-extrabold text-teal-900">Mạch Dữ Liệu Dự Án Thực Chiến (Project Continuity)</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <a id="ctx-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-folder-open"></i> <span id="ctx-drive-label">Mở Gói Hồ Sơ</span>
+                                </a>
+                                <button onclick="switchCourseSubView('project')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-teal-600 hover:text-white text-teal-700 border border-teal-300 text-[11px] font-bold transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-folder-tree"></i> <span id="ctx-project-btn-label">Hồ Sơ Dự Án Chuẩn</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><div class="text-[10px] font-bold uppercase text-slate-400">Đầu vào từ bước trước</div><div id="ctx-in" class="text-slate-700 font-medium mt-0.5 leading-snug"></div></div>
+                            <div class="p-2.5 rounded-xl bg-white border border-teal-300"><div class="text-[10px] font-bold uppercase text-teal-600">Nhiệm vụ trên dự án</div><div id="ctx-task" class="text-slate-900 font-semibold mt-0.5 leading-snug"></div></div>
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><div class="text-[10px] font-bold uppercase text-indigo-500">Đầu ra cho bước sau</div><div id="ctx-out" class="text-slate-700 font-medium mt-0.5 leading-snug"></div></div>
+                        </div>
+                    </div>
+
+                    <div id="sec-compare" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2"><i class="fa-solid fa-hand text-slate-400"></i> Cách làm Thủ công / Truyền thống</div>
+                            <p id="lec-manual" class="text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-indigo-50/70 rounded-2xl border border-indigo-200 p-4 sm:p-5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2 flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-500"></i> Cách làm Chuẩn BIM Quốc tế / Tự động hóa</div>
+                            <p id="lec-pro" class="text-sm text-slate-800 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Inline SVG Technical Diagram (Click to Zoom Lightbox) -->
+                    <div id="sec-svg" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-compass-drafting text-indigo-600"></i> Sơ đồ kỹ thuật trực quan <span class="text-[10px] font-normal text-indigo-600">(Bấm vào hình để phóng to)</span></span>
+                            <span id="lec-svg-cap" class="text-[11px] font-mono text-slate-500"></span>
+                        </div>
+                        <div id="lec-svg-box" class="p-4 sm:p-6 tech-paper-grid flex items-center justify-center overflow-x-auto"></div>
+                    </div>
+
+                    <!-- Theory -->
+                    <div id="sec-theory" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
+                        <h2 class="font-bold text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> Kiến thức chuyên sâu &amp; Quy trình thực chiến</h2>
+                        <div id="lec-theory" class="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-3"></div>
+                    </div>
+
+                    <!-- Field Experience & Pitfalls Box -->
+                    <div id="sec-pitfall" class="bg-amber-50/70 rounded-2xl border border-amber-300 p-5 space-y-2">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Kinh nghiệm hiện trường &amp; Lỗi chết người hay gặp (20+ Năm BIM Lead)
+                        </div>
+                        <p id="lec-pitfall" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Snippet -->
+                    <div id="sec-snippet" class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-md">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                            <span id="lec-snippet-title" class="font-mono text-xs text-slate-300 flex items-center gap-2"><i class="fa-solid fa-code text-emerald-400"></i> Quy chuẩn / Công thức / Mã nguồn mẫu</span>
+                            <button onclick="copyLectureSnippet()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium"><i class="fa-regular fa-copy mr-1"></i> Copy</button>
+                        </div>
+                        <pre id="lec-snippet-body" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+                    </div>
+
+                    <!-- 3-Question Progressive Mini Quiz -->
+                    <div id="sec-quiz" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-circle-question text-indigo-600"></i> Kiểm tra Kiến thức &amp; Tình huống Thực chiến (3 Câu Phân bậc)</h3>
+                            <span id="quiz-status-pill" class="text-[11px] font-bold text-indigo-600">Gồm 3 câu hỏi phân bậc</span>
+                        </div>
+                        <div id="quiz-list-container" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Ghi chú cá nhân -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-teal-600"></i> Ghi chú cá nhân cho bài học này</h3>
+                            <span id="note-save-status" class="text-[11px] font-medium text-slate-400">Tự động lưu theo tài khoản</span>
+                        </div>
+                        <textarea id="lesson-note-input" rows="3" oninput="saveLessonNote()" placeholder="Ghi lại lệnh tắt, lưu ý tiêu chuẩn dự án hoặc câu hỏi cần trao đổi..." class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button onclick="toggleMarkComplete()" id="btn-mark-complete" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Đánh dấu hoàn thành bài học</button>
+                        <button onclick="switchLessonTab('practice')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-2">Sang Bài tập Thực hành <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: VIDEO BÀI GIẢNG TƯƠNG TÁC -->
+                <div id="panel-video" class="ltab-panel hidden space-y-5">
+                    <div id="vp-custom-embed-box" class="hidden bg-slate-950 rounded-2xl border border-indigo-500/40 overflow-hidden shadow-lg">
+                        <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs text-white">
+                            <span class="font-bold flex items-center gap-2"><i class="fa-solid fa-video text-rose-400"></i> Video Quay Màn Hình Thao Tác Revit Thực Tế</span>
+                            <a id="vp-custom-open-link" href="#" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline text-[11px]">Mở tab mới ↗</a>
+                        </div>
+                        <div class="relative w-full" style="padding-top: 56.25%;">
+                            <iframe id="vp-custom-iframe" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-lg text-white">
+                        <div class="p-4 sm:p-6 blueprint-grid min-h-[380px] flex flex-col justify-between gap-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span id="vp-scene-badge" class="px-2.5 py-1 rounded-md bg-indigo-600/40 border border-indigo-400/50 text-indigo-100 font-mono font-bold">Bước 1 / 6</span>
+                                    <span id="vp-menu-path" class="px-2.5 py-1 rounded-md bg-teal-500/20 border border-teal-400/40 text-teal-200 font-mono text-[11px] hidden sm:inline-block">Revit → Setup</span>
+                                </div>
+                                <span class="text-slate-300 font-mono flex items-center gap-2">
+                                    <span id="vp-live-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                    <span id="vp-audio-status">Sẵn sàng thuyết minh Tiếng Việt</span>
+                                </span>
+                            </div>
+                            <div id="vp-stage" class="flex items-center justify-center min-h-[235px]"></div>
+                            <div class="bg-slate-900/95 border border-slate-700/90 rounded-xl p-4 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div id="vp-sub-title" class="text-xs sm:text-sm font-extrabold text-emerald-400 uppercase tracking-wider"></div>
+                                    <span id="vp-action-chip" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-[10px] font-bold"></span>
+                                </div>
+                                <p id="vp-sub-text" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900 border-t border-slate-800 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span id="vp-t-cur" class="font-mono text-[11px] text-slate-400 w-10">00:00</span>
+                                <div onclick="seekVideo(event)" class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden cursor-pointer">
+                                    <div id="vp-pfill" class="h-full bg-gradient-to-r from-indigo-500 via-teal-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+                                </div>
+                                <span id="vp-t-tot" class="font-mono text-[11px] text-slate-400 w-10 text-right">01:30</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button onclick="toggleVideoPlay()" id="vp-play-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm"><i class="fa-solid fa-play"></i> Phát trình chiếu</button>
+                                    <button onclick="stepVideoScene(-1)" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="Bước trước" aria-label="Bước trước"><i class="fa-solid fa-backward-step"></i></button>
+                                    <button onclick="stepVideoScene(1)" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="Bước tiếp" aria-label="Bước tiếp theo"><i class="fa-solid fa-forward-step"></i></button>
+                                    <button onclick="toggleVideoVoice()" id="vp-voice-btn" class="px-3 py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-volume-high"></i> Giọng đọc VN: BẬT</button>
+                                    <button onclick="toggleVideoSpeed()" id="vp-speed-btn" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-semibold" aria-label="Tốc độ phát">1x</button>
+                                    <button onclick="testVideoAudio()" class="px-2.5 py-2 rounded-lg bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1" title="Kiểm tra loa và giọng đọc Tiếng Việt"><i class="fa-solid fa-headphones-simple"></i> Thử loa</button>
+                                </div>
+                                <div id="vp-dots" class="flex items-center gap-1.5"></div>
+                            </div>
+                            <div id="vp-native-audio-wrap" class="hidden pt-2 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center gap-2">
+                                <span class="text-[11px] font-bold text-emerald-400 shrink-0"><i class="fa-solid fa-headphones mr-1"></i>Âm thanh Studio VN:</span>
+                                <audio id="vp-studio-audio" controls preload="auto" class="w-full h-8 rounded-lg"></audio>
+                            </div>
+                            <div id="vp-studio-hint-bar" class="hidden pt-2 border-t border-slate-800 space-y-2 text-[11px] text-slate-300">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sky-300 font-bold"><i class="fa-solid fa-microphone-lines mr-1"></i>Giọng đọc Tiếng Việt (76/76 bài):</span>
+                                    <select id="vp-voice-select" onchange="onVoiceSelectChange(this.value)" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-[11px] max-w-[260px]" aria-label="Chọn giọng đọc Tiếng Việt">
+                                        <option value="">Giọng mặc định trình duyệt (vi-VN)</option>
+                                    </select>
+                                    <span class="text-slate-400 text-[10px]">(Khuyên dùng Edge <strong>HoaiMy Natural</strong> hoặc Chrome <strong>Google Tiếng Việt</strong>)</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-amber-300 font-bold"><i class="fa-solid fa-star mr-1"></i>6 bài có thu âm Studio MP3 sẵn:</span>
+                                    <button onclick="enterCourse('bridge','2.1','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.1</button>
+                                    <button onclick="enterCourse('bridge','2.4','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.4 (Trụ T1–T2)</button>
+                                    <button onclick="enterCourse('bridge','2.5','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.5 (Rebar)</button>
+                                    <button onclick="enterCourse('bridge','2.6','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.6 (Coupler)</button>
+                                    <button onclick="enterCourse('bridge','2.7','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.7 (Dầm I)</button>
+                                    <button onclick="enterCourse('bridge','2.11','video')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-white font-semibold">Bài 2.11 (Parameter)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                        <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><i class="fa-solid fa-list-ol text-indigo-600"></i> Kịch bản từng bước thực hiện &amp; Lời giảng Tiếng Việt (Bấm để nhảy tới bước)</h3>
+                        <div id="vp-transcript-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2"><i class="fa-brands fa-youtube text-rose-600 text-base"></i> Video YouTube thực tế tham khảo thêm</h3>
+                        <div id="vp-yt-links" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: BÀI TẬP THỰC HÀNH -->
+                <div id="panel-practice" class="ltab-panel hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-clipboard-list text-teal-600"></i> Checklist Tự Nghiệm Thu Mô Hình (QA/QC Self-Check)</h2>
+                            <span id="qaqc-progress" class="text-xs font-bold text-teal-700">0/3 đạt</span>
+                        </div>
+                        <div id="qaqc-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                                <div><h2 class="font-extrabold text-base text-slate-900">Bước 1 — Tải bộ File INPUT mẫu</h2><p class="text-xs text-slate-500">Các file thật: CSV (UTF-8 BOM), Lookup Table, CAD DXF, Dynamo Graph, Midas .MCT, IFC Mapping hoặc Script.</p></div>
+                            </div>
+                            <button onclick="downloadAllLessonInputs()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Tải toàn bộ INPUT</button>
+                        </div>
+                        <div id="input-files-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                            <div><h2 class="font-extrabold text-base text-slate-900">Bước 2 — Làm bài &amp; Nộp bài (SUBMIT)</h2><p class="text-xs text-slate-500">Kéo thả file bài làm hoặc nhập trực tiếp công thức/code/quy tắc vào khung bên dưới.</p></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-700"><i class="fa-solid fa-list-check text-indigo-600 mr-1"></i> Yêu cầu chấm điểm:</div>
+                            <ol id="prac-reqs" class="list-decimal pl-5 text-xs sm:text-sm text-slate-700 space-y-1"></ol>
+                        </div>
+                        <div id="dropzone-main" ondragover="handleDragOver(event)" ondragleave="handleDragLeave()" ondrop="handleDropFile(event)" onclick="document.getElementById('file-upload-input').click()" class="p-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 cursor-pointer transition-all text-center space-y-1">
+                            <input type="file" id="file-upload-input" accept=".py,.txt,.csv,.xaml,.json,.mct" class="hidden" onchange="handleFileSelect(event)">
+                            <i class="fa-solid fa-cloud-arrow-up text-xl text-indigo-500"></i>
+                            <div class="text-xs font-bold text-slate-800">Kéo thả hoặc chọn file bài nộp (.py, .txt, .csv, .json, .mct)</div>
+                            <div id="uploaded-file-label" class="text-[11px] text-slate-500">Hoặc nhập trực tiếp vào trình soạn thảo bên dưới</div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-700">Khung bài làm:</span><span id="draft-save-badge" class="text-[11px] text-slate-400">Tự động lưu nháp</span></div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button onclick="loadPreset('starter')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">Nạp lại khung mẫu</button>
+                                <button id="btn-preset-buggy" onclick="loadPreset('buggy')" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold">Thử bài có lỗi (Admin)</button>
+                                <button id="btn-preset-perfect" onclick="loadPreset('perfect')" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">Xem bài mẫu chuẩn</button>
+                            </div>
+                        </div>
+                        <textarea id="submit-editor" oninput="saveLessonDraft()" spellcheck="false" rows="9" class="w-full p-4 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs sm:text-[13px] leading-relaxed border border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <label class="block text-xs font-bold text-slate-700"><i class="fa-brands fa-google-drive text-indigo-600 mr-1"></i>Link Google Drive nộp file thực hành Revit (.rvt / .rfa / .dyn / .ifc / PDF) (tùy chọn):</label>
+                            <input id="submit-drive-url" type="url" oninput="saveLessonDraft()" placeholder="https://drive.google.com/file/d/... (Chia sẻ quyền Xem cho Giảng viên)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="gradeCurrentSubmission()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-extrabold text-sm shadow-md flex items-center gap-2"><i class="fa-solid fa-paper-plane"></i> NỘP BÀI &amp; CHẤM ĐIỂM (SUBMIT)</button>
+                        </div>
+                    </div>
+
+                    <div id="result-card" class="hidden bg-white rounded-2xl border-2 border-indigo-200 p-5 sm:p-6 shadow-md space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                                <div><h2 class="font-extrabold text-base text-slate-900">Bước 3 — Kết quả Chấm điểm (RESULT)</h2><p id="res-time" class="text-xs text-slate-500"></p></div>
+                            </div>
+                            <button onclick="copyForGemini1on1()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-robot text-emerald-400"></i> Sao chép bài nộp chấm sâu 1-1</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="md:col-span-3 flex flex-col items-center">
+                                <div class="relative w-24 h-24 flex items-center justify-center">
+                                    <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                                        <circle cx="50" cy="50" r="42" fill="none" stroke="#E2E8F0" stroke-width="10"/>
+                                        <circle id="res-ring" cx="50" cy="50" r="42" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" class="transition-all duration-700"/>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="res-score" class="text-xl font-extrabold text-slate-900">0</span><span class="text-[9px] font-bold text-slate-400">/ 100</span></div>
+                                </div>
+                                <span id="res-badge" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+                            </div>
+                            <div class="md:col-span-9 space-y-2"><h3 class="text-sm font-extrabold text-slate-900">Đánh giá mức độ hiểu bài</h3><p id="res-summary" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p></div>
+                        </div>
+                        <div id="res-rubric" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: MINI LAB -->
+                <div id="panel-minilab" class="ltab-panel hidden">
+                    <div id="minilab-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: COURSE SANDBOX -->
+            <div id="csub-sandbox" class="csub-panel hidden max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div><span id="sbx-course-tag" class="px-2.5 py-0.5 rounded-md text-xs font-bold">PHÒNG MÔ PHỎNG</span><h2 id="sbx-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1"></h2></div>
+                    <button onclick="switchCourseSubView('lesson')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"><i class="fa-solid fa-arrow-left mr-1"></i> Về bài học</button>
+                </div>
+                <div id="course-sandbox-mount"></div>
+            </div>
+
+            <!-- SUB-VIEW 0: COURSE OVERVIEW -->
+            <div id="csub-overview" class="csub-panel hidden max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div><span id="ov-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">TỔNG QUAN KHÓA HỌC</span><h2 id="ov-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Lộ trình &amp; Đúc kết Chuyên môn</h2></div>
+                    <button onclick="switchCourseSubView('lesson')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-play mr-1.5"></i> Vào bài học ngay</button>
+                </div>
+                <div id="course-overview-mount" class="space-y-5"></div>
+            </div>
+
+            <!-- SUB-VIEW D: MASTER PROJECT BRIEF -->
+            <div id="csub-project" class="csub-panel hidden max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div><span id="proj-badge" class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">HỒ SƠ DỰ ÁN CHUẨN</span><h2 id="proj-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1"></h2></div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="downloadMasterProjectCSV()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Tải Bảng Thông Số CSV</button>
+                        <button onclick="switchCourseSubView('lesson')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"><i class="fa-solid fa-arrow-left mr-1"></i> Về bài học</button>
+                    </div>
+                </div>
+                <div id="project-brief-mount" class="space-y-5"></div>
+            </div>
+
+            <!-- SUB-VIEW C: COURSE REFERENCE -->
+            <div id="csub-reference" class="csub-panel hidden max-w-6xl mx-auto space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div><span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">Tài liệu Tra cứu Nhanh</span><h2 id="ref-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1"></h2></div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="ref-search" oninput="renderCourseReference()" placeholder="Tìm kiếm nhanh..." class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="switchCourseSubView('lesson')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0"><i class="fa-solid fa-arrow-left mr-1"></i> Về bài học</button>
+                    </div>
+                </div>
+                <div id="ref-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- VIEW 3: GLOBAL ASSIGNMENT HUB -->
+    <section id="view-hub" class="global-view hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Global Assignment Hub</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Trung tâm Bảng điểm &amp; Nộp bài Toàn hệ thống</h2>
+                <p id="ghub-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Quản lý tiến độ và điểm số <span id="ghub-total-lessons">76</span> bài tập thực hành xuyên suốt <span id="ghub-total-courses">6</span> khóa học.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Đạt chuẩn (>=80)</div><div id="ghub-passed" class="text-lg font-extrabold text-emerald-600">0 / 76</div></div>
+                <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Điểm TB</div><div id="ghub-avg" class="text-lg font-extrabold text-indigo-600">0</div></div>
+                <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Khóa cao nhất</div><div id="ghub-top" class="text-lg font-extrabold text-amber-600">0%</div></div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+                <button id="hub-fbtn-all" onclick="setHubFilter('all')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white" data-f="all">Tất cả</button>
+                <button id="hub-fbtn-bridge" onclick="setHubFilter('bridge')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="bridge">K2: Cầu Đường</button>
+                <button id="hub-fbtn-dynamo" onclick="setHubFilter('dynamo')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="dynamo">K5: Dynamo</button>
+                <button id="hub-fbtn-pyrevit" onclick="setHubFilter('pyrevit')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="pyrevit">K1: pyRevit</button>
+                <button id="hub-fbtn-advanced_infra" onclick="setHubFilter('advanced_infra')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="advanced_infra">K6: Cầu Lớn &amp; IFC</button>
+                <button id="hub-fbtn-coord" onclick="setHubFilter('coord')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="coord">K3: Coordinator</button>
+                <button id="hub-fbtn-building" onclick="setHubFilter('building')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="building">K4: Building</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openCertVerifyModal()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition-colors"><i class="fa-solid fa-certificate"></i> Tra cứu Chứng chỉ</button>
+                <button onclick="previewDemoCertificate()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"><i class="fa-solid fa-award"></i> Xem mẫu Chứng chỉ</button>
+                <button onclick="resetAllProgress()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition-colors"><i class="fa-solid fa-rotate-left"></i> Đặt lại tiến độ</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3 px-4">Khóa học &amp; Bài tập</th>
+                            <th class="py-3 px-4">Trạng thái</th>
+                            <th class="py-3 px-4 text-center">Điểm cao nhất</th>
+                            <th class="py-3 px-4">Cập nhật lúc</th>
+                            <th class="py-3 px-4 text-right">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ghub-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN ACCOUNT MANAGEMENT & FIREBASE CLOUD (6 COURSES K1-K6) -->
+    <section id="view-admin" class="global-view hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold">Admin Control Panel v3.0</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Quản trị Tài khoản (6 Khóa học) &amp; Firebase Cloud</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Cấp tài khoản, phân quyền từng khóa học (K1–K6), cài hạn sử dụng và gắn link video thực tế.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Tổng TK</div><div id="adm-kpi-total" class="text-lg font-extrabold text-slate-900">0</div></div>
+                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Hoạt động</div><div id="adm-kpi-active" class="text-lg font-extrabold text-emerald-600">0</div></div>
+                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Khóa/Hết hạn</div><div id="adm-kpi-locked" class="text-lg font-extrabold text-rose-600">0</div></div>
+                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Chế độ</div><div id="adm-kpi-mode" class="text-xs font-extrabold text-amber-600 mt-1">Local</div></div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button onclick="switchAdminTab('users')" id="atab-users" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white"><i class="fa-solid fa-users mr-1.5"></i>1. Danh sách &amp; Phân quyền Tài khoản</button>
+            <button onclick="switchAdminTab('firebase')" id="atab-firebase" class="atab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700"><i class="fa-solid fa-fire text-amber-500 mr-1.5"></i>2. Kết nối Firebase Auth &amp; Firestore</button>
+            <button onclick="switchAdminTab('videos')" id="atab-videos" class="atab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700"><i class="fa-solid fa-film text-indigo-600 mr-1.5"></i>3. Gắn Video Thực Tế (YouTube / Drive)</button>
+        </div>
+
+        <div id="apanel-users" class="apanel space-y-6">
+            <form onsubmit="saveAdminUserForm(event)" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 id="adm-form-title" class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-user-plus text-indigo-600"></i> Thêm tài khoản học viên mới</h3>
+                    <button type="button" onclick="resetAdminForm()" class="text-xs text-slate-500 hover:text-indigo-600 underline">Làm mới biểu mẫu</button>
+                </div>
+                <input type="hidden" id="adm-edit-orig-email" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div><label class="font-bold block mb-1">Họ tên học viên</label><input id="adm-u-name" type="text" required placeholder="Nguyễn Văn A" class="w-full p-2.5 rounded-xl border border-slate-300"></div>
+                    <div><label class="font-bold block mb-1">Email đăng nhập</label><input id="adm-u-email" type="email" required placeholder="hocvien@congty.vn" class="w-full p-2.5 rounded-xl border border-slate-300"></div>
+                    <div><label class="font-bold block mb-1">Mật khẩu</label><input id="adm-u-pass" type="text" required placeholder="123456" class="w-full p-2.5 rounded-xl border border-slate-300 font-mono"></div>
+                    <div><label class="font-bold block mb-1">Vai trò</label><select id="adm-u-role" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold"><option value="user">Học viên (User)</option><option value="admin">Quản trị viên (Admin)</option></select></div>
+                    <div><label class="font-bold block mb-1">Hạn sử dụng (tùy chọn)</label><input id="adm-u-exp" type="date" class="w-full p-2.5 rounded-xl border border-slate-300"></div>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-slate-700">Phân quyền truy cập 6 khóa học (K1–K6):</div>
+                    <div class="flex flex-wrap gap-2.5 text-xs">
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-pyrevit" checked class="accent-indigo-600"> K1: pyRevit Hạ tầng</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-bridge" checked class="accent-teal-600"> K2: Revit Cầu Đường</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-coord" class="accent-amber-600"> K3: BIM Coordinator</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-building" class="accent-sky-600"> K4: Kết cấu Building</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-dynamo" checked class="accent-purple-600"> K5: Dynamo Cầu Đường</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-advanced_infra" class="accent-rose-600"> K6: Cầu Đặc Biệt &amp; IFC 4.3</label>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportAccountsJSON()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-export"></i> Xuất JSON</button>
+                        <button type="button" onclick="document.getElementById('adm-import-file').click()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-import"></i> Nhập JSON</button>
+                        <input type="file" id="adm-import-file" accept=".json" class="hidden" onchange="importAccountsJSON(event)">
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-xs flex items-center gap-2"><i class="fa-solid fa-floppy-disk"></i> Lưu tài khoản</button>
+                </div>
+            </form>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500"><th class="py-3 px-4">Học viên &amp; Email</th><th class="py-3 px-4">Khóa học được cấp</th><th class="py-3 px-4 text-center">Tiến độ</th><th class="py-3 px-4">Hạn sử dụng</th><th class="py-3 px-4">Trạng thái</th><th class="py-3 px-4 text-right">Thao tác</th></tr></thead>
+                        <tbody id="adm-users-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="apanel-firebase" class="apanel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+                <h3 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-cloud text-amber-500"></i> Cấu hình Kết nối Firebase Auth &amp; Firestore</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Dán 4 mã <code>firebaseConfig</code> để đồng bộ tài khoản đám mây. Để trống sẽ chạy <strong>Local Mode</strong>.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div><label class="font-bold block mb-1">apiKey</label><input id="fb-apiKey" type="text" placeholder="AIzaSy..." class="w-full p-2.5 rounded-xl border font-mono"></div>
+                    <div><label class="font-bold block mb-1">authDomain</label><input id="fb-authDomain" type="text" placeholder="your-app.firebaseapp.com" class="w-full p-2.5 rounded-xl border font-mono"></div>
+                    <div><label class="font-bold block mb-1">projectId</label><input id="fb-projectId" type="text" placeholder="your-app-id" class="w-full p-2.5 rounded-xl border font-mono"></div>
+                    <div><label class="font-bold block mb-1">appId</label><input id="fb-appId" type="text" placeholder="1:123456:web:abcdef" class="w-full p-2.5 rounded-xl border font-mono"></div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button onclick="saveFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-plug"></i> Lưu &amp; Kích hoạt Firebase</button>
+                    <button onclick="testFirebaseLiveConnection()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-stethoscope"></i> Kiểm tra kết nối</button>
+                    <button onclick="copyFirebaseEmbedSnippet()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy Config</button>
+                    <button onclick="clearFirebaseConfig()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-semibold">Về Local Mode</button>
+                </div>
+                <div id="fb-status-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl border border-slate-800 p-6 space-y-4">
+                <h3 class="font-extrabold text-sm text-amber-400 flex items-center gap-2"><i class="fa-solid fa-book-open"></i> Firestore Security Rules (v3.0 Full Cloud)</h3>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-[11px] text-emerald-300 relative">
+                    <button onclick="copyFirestoreRules()" class="absolute top-2 right-2 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200">Copy Rules</button>
+                    <pre id="firestore-rules-pre" class="overflow-x-auto pr-14">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &amp;&amp;
+        get(/databases/$(database)/documents/users/$(request.auth.token.email)).data.role == 'admin';
+    }
+    match /users/{email} {
+      allow read, write: if request.auth != null &amp;&amp;
+        (request.auth.token.email == email || isAdmin());
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /certificates/{certCode} {
+      allow read: if true;
+      allow create, update: if request.auth != null;
+    }
+  }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div id="apanel-videos" class="apanel hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div><h3 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-film text-indigo-600"></i> Gắn Link Video Quay Màn Hình Revit Thực Tế cho từng Bài học</h3></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs items-end">
+                <div class="md:col-span-5"><label class="font-bold block mb-1">Chọn bài học (<span id="adm-vid-total-count">76</span> bài):</label><select id="adm-vid-lesson" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold"></select></div>
+                <div class="md:col-span-5"><label class="font-bold block mb-1">Link Video (YouTube hoặc Google Drive):</label><input id="adm-vid-url" type="url" placeholder="https://youtu.be/... hoặc https://drive.google.com/file/d/.../view" class="w-full p-2.5 rounded-xl border border-slate-300 font-mono"></div>
+                <div class="md:col-span-2 flex gap-1.5"><button onclick="saveCustomLessonVideo()" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold">Lưu link</button></div>
+            </div>
+            <div id="adm-vid-list" class="space-y-2 pt-2"></div>
+        </div>
+    </section>
+
+    <!-- COURSE OVERVIEW PREVIEW MODAL -->
+    <div id="course-overview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeCourseOverviewModal()">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0"><div id="ovm-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">TỔNG QUAN KHÓA HỌC</div><h3 id="ovm-title" class="text-base sm:text-lg font-extrabold truncate mt-0.5">Lộ trình học tập</h3></div>
+                <button onclick="closeCourseOverviewModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0" aria-label="Đóng tổng quan khóa học"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="ovm-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 bg-slate-50/70"></div>
+            <div id="ovm-footer" class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0"></div>
+        </div>
+    </div>
+
+    <!-- FLOATING HYBRID AI TUTOR (Trợ lý AI InfraBIM) -->
+    <div id="ai-tutor-root" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+        <div id="ai-chat-drawer" class="hidden w-[calc(100vw-2rem)] sm:w-[430px] h-[590px] max-h-[82vh] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-gradient-to-r from-indigo-700 via-indigo-600 to-teal-600 text-white flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-base"></i></div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold flex items-center gap-1.5 flex-wrap">Trợ lý AI InfraBIM <span id="ai-mode-badge" class="px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-300/40 text-[9px] font-bold text-emerald-200 uppercase">EXPERT LOCAL</span></div>
+                        <div id="ai-context-pill" class="text-[10px] text-indigo-100 truncate">Sẵn sàng hỗ trợ 6 khóa · 76 bài học</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="toggleAISettings()" id="ai-settings-btn" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs flex items-center justify-center" title="Cấu hình AI"><i class="fa-solid fa-sliders"></i></button>
+                    <button onclick="clearLocalAIChat()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center" title="Xóa chat"><i class="fa-solid fa-trash-can"></i></button>
+                    <button onclick="toggleAIChat()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center" title="Thu gọn"><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+
+            <div id="ai-settings-panel" class="hidden p-3.5 bg-slate-900 text-slate-100 border-b border-slate-700 space-y-2.5 text-[11px] shrink-0 max-h-[290px] overflow-y-auto">
+                <div class="flex items-center justify-between"><span class="font-extrabold text-amber-300"><i class="fa-solid fa-microchip mr-1"></i>Chọn Động cơ AI</span><button onclick="toggleAISettings()" class="text-slate-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button></div>
+                <select id="ai-provider-select" onchange="onAIProviderChange()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white text-xs">
+                    <option value="smart_local">1. Chuyên gia BIM Nội bộ (0ms · Offline)</option>
+                    <option value="webllm">2. WebLLM Mã nguồn mở (Qwen2.5-1.5B WebGPU)</option>
+                    <option value="ollama">3. Ollama Local (localhost:11434)</option>
+                    <option value="groq">4. Groq API (Llama 3.3 70B)</option>
+                    <option value="gemini">5. Google Gemini 2.5 Flash</option>
+                    <option value="openrouter">6. OpenRouter (DeepSeek / Qwen / Llama)</option>
+                </select>
+                <div id="ai-cfg-webllm" class="hidden p-2.5 rounded-xl bg-slate-800/80 border border-teal-500/40 space-y-2"><div id="ai-webllm-status" class="text-[10px] text-slate-300 font-mono">Chưa tải model WebLLM.</div><button type="button" onclick="initWebLLMEngine()" class="w-full py-1.5 px-3 rounded-lg bg-teal-600 text-white font-bold text-xs">Tải &amp; Khởi động WebLLM</button></div>
+                <div id="ai-cfg-ollama" class="hidden grid grid-cols-2 gap-2"><input id="ai-ollama-url" type="text" value="http://localhost:11434" class="px-2 py-1 rounded bg-slate-800 border border-slate-600 text-white font-mono text-[11px]"><input id="ai-ollama-model" type="text" value="qwen2.5:7b" class="px-2 py-1 rounded bg-slate-800 border border-slate-600 text-white font-mono text-[11px]"></div>
+                <div id="ai-cfg-apikey" class="hidden space-y-1.5"><label id="ai-apikey-label" class="block text-slate-300">API Key:</label><input id="ai-apikey-input" type="password" placeholder="Dán API Key..." class="w-full px-2.5 py-1.5 rounded bg-slate-800 border border-slate-600 text-white font-mono text-[11px]"><div id="ai-model-row" class="hidden"><input id="ai-custom-model" type="text" value="llama-3.3-70b-versatile" class="w-full px-2 py-1 rounded bg-slate-800 border border-slate-600 text-white font-mono text-[11px]"></div></div>
+                <div class="flex justify-end"><button type="button" onclick="saveAISettings()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs">Lưu cấu hình AI</button></div>
+            </div>
+
+            <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 text-xs"></div>
+
+            <div id="ai-quick-chips" class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0">
+                <button onclick="sendQuickAI('Công thức tính cao độ đá kê gối bù siêu cao?')" class="px-2.5 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-700 text-[11px] font-semibold">Đá kê gối?</button>
+                <button onclick="sendQuickAI('Luồng Civil 3D sang InfraWorks sang Revit như thế nào?')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">InfraWorks?</button>
+                <button onclick="sendQuickAI('Bí quyết Lacing và góc Azimuth trong Dynamo cầu đường?')" class="px-2.5 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-semibold">Dynamo Lacing?</button>
+                <button onclick="sendQuickAI('Tóm tắt trọng tâm bài học này')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-semibold">Tóm tắt bài này</button>
+            </div>
+
+            <form onsubmit="handleAIChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+                <input id="ai-chat-input" type="text" placeholder="Hỏi về Đá kê gối, Dynamo, Cầu thép, IFC 4.3, pyRevit..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 focus:bg-white border border-slate-200 focus:border-indigo-400 focus:outline-none text-xs text-slate-800" autocomplete="off">
+                <button id="ai-send-btn" type="submit" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-xs"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+            </form>
+        </div>
+
+        <button id="ai-fab-btn" onclick="toggleAIChat()" class="group px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white shadow-xl flex items-center gap-2.5 transition-all hover:scale-105">
+            <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span></span>
+            <i class="fa-solid fa-robot text-base"></i>
+            <span class="text-xs font-extrabold hidden sm:inline">Hỏi Trợ lý AI</span>
+        </button>
+    </div>
+
+    <!-- Modular Application Scripts (Zero Build Step — Drag & Drop straight to Netlify Drop!) -->
+    <script src="./js/diagrams-base.js"></script>
+    <script src="./js/diagrams-extra.js"></script>
+    <script src="./js/courses-base.js"></script>
+    <script src="./js/courses-additions-bridge-bld.js"></script>
+    <script src="./js/courses-additions-newcourses.js"></script>
+    <script src="./js/upgrades-content.js"></script>
+    <script src="./js/upgrades-v25-content.js"></script>
+    <script src="./js/upgrades-v25-inputs.js"></script>
+    <script src="./js/upgrades-v25-quizzes.js"></script>
+    <script src="./js/projects-and-labs.js"></script>
+    <script src="./js/ai-tutor.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/viewer3d-bim.js"></script>
+    <script src="./js/upgrades-v30-pro.js"></script>
+</body>
+</html>

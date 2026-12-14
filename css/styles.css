@@ -1,0 +1,166 @@
+/* InfraBIM Pro Academy v2.0 — Core Styles & Engineering Workspace Theme */
+body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Dark Mode Overrides */
+html.dark body { background-color: #0B1120; color: #E2E8F0; }
+html.dark .bg-white { background-color: #111827 !important; }
+html.dark .bg-white\/95 { background-color: rgba(17, 24, 39, 0.95) !important; }
+html.dark .bg-slate-50, html.dark .bg-slate-50\/90, html.dark .bg-slate-50\/80, html.dark .bg-slate-50\/70 { background-color: #1E293B !important; }
+html.dark .bg-slate-100 { background-color: #1E293B !important; }
+html.dark .border-slate-200, html.dark .border-slate-100 { border-color: #334155 !important; }
+html.dark .text-slate-900 { color: #F8FAFC !important; }
+html.dark .text-slate-800 { color: #E2E8F0 !important; }
+html.dark .text-slate-700 { color: #CBD5E1 !important; }
+html.dark .text-slate-600 { color: #94A3B8 !important; }
+html.dark .text-slate-500 { color: #94A3B8 !important; }
+html.dark .bg-indigo-50\/70 { background-color: rgba(49, 46, 129, 0.35) !important; }
+html.dark .bg-amber-50\/70, html.dark .bg-amber-50\/80, html.dark .bg-amber-50, html.dark .bg-rose-50\/60 { background-color: rgba(120, 53, 15, 0.28) !important; }
+html.dark .bg-emerald-50, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50\/80 { background-color: rgba(6, 78, 59, 0.35) !important; }
+html.dark .bg-teal-50, html.dark .bg-teal-50\/50, html.dark .bg-teal-50\/70 { background-color: rgba(19, 78, 74, 0.35) !important; }
+html.dark .bg-sky-50, html.dark .bg-sky-50\/70 { background-color: rgba(12, 74, 110, 0.35) !important; }
+html.dark .bg-purple-50, html.dark .bg-purple-50\/70 { background-color: rgba(88, 28, 135, 0.32) !important; }
+html.dark .bg-rose-50, html.dark .bg-rose-50\/40, html.dark .bg-rose-50\/70 { background-color: rgba(136, 19, 55, 0.32) !important; }
+html.dark .bg-indigo-50, html.dark .bg-indigo-50\/50 { background-color: rgba(49, 46, 129, 0.35) !important; }
+html.dark .text-emerald-900, html.dark .text-emerald-800 { color: #A7F3D0 !important; }
+html.dark .text-rose-900, html.dark .text-rose-800 { color: #FECDD3 !important; }
+html.dark .text-amber-950, html.dark .text-amber-800, html.dark .text-amber-900 { color: #FDE68A !important; }
+html.dark .text-teal-900, html.dark .text-teal-800, html.dark .text-teal-700 { color: #99F6E4 !important; }
+html.dark .text-sky-900, html.dark .text-sky-700 { color: #7DD3FC !important; }
+html.dark .text-purple-900, html.dark .text-purple-700 { color: #D8B4FE !important; }
+html.dark .text-indigo-900, html.dark .text-indigo-700 { color: #A5B4FC !important; }
+html.dark input, html.dark select, html.dark textarea:not(#submit-editor) {
+    background-color: #0F172A !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+}
+html.dark table thead tr { background-color: #1E293B !important; }
+html.dark table tbody tr:hover { background-color: rgba(30, 41, 59, 0.65) !important; }
+
+/* Print Certificate */
+@media print {
+    body * { visibility: hidden; }
+    #cert-printable, #cert-printable * { visibility: visible; }
+    #cert-printable { position: fixed; inset: 0; margin: 0; box-shadow: none !important; border-radius: 0 !important; }
+}
+
+/* Blueprint & Technical Paper Grids */
+.blueprint-grid {
+    background-color: #0B1120;
+    background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.tech-paper-grid {
+    background-color: #FFFFFF;
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+html.dark .tech-paper-grid {
+    background-color: #0F172A;
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+/* Keep crisp soft-tinted paper behind detailed SVGs inside dark mode so labels stay 100% legible without harsh glare */
+html.dark .svg-card-stage {
+    background-color: #E2E8F0 !important;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+}
+
+/* Fix Dark Mode inline code contrast inside AI Chat & Theory panels */
+html.dark #ai-chat-messages code,
+html.dark #lec-theory code,
+html.dark #lec-pitfall code {
+    background-color: #1E293B !important;
+    color: #93C5FD !important;
+    border: 1px solid #334155;
+}
+
+/* Prevent long inline code tokens from overflowing mobile 375px cards */
+#lec-theory code,
+#lec-pitfall code,
+#ai-chat-messages code,
+#lec-manual code,
+#lec-pro code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+html.dark ::-webkit-scrollbar-track { background: #0F172A; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+html.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* Interactive Animations */
+@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+.svg-flow { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+.dropzone-active { border-color: #4F46E5 !important; background-color: #EEF2FF !important; }
+@keyframes clickPulse {
+    0% { transform: scale(0.85); opacity: 0.9; }
+    70% { transform: scale(1.35); opacity: 0.25; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+.revit-pulse { animation: clickPulse 1.6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .svg-flow, .revit-pulse, .animate-ping, .animate-pulse {
+        animation: none !important;
+    }
+    * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* SVG Lightbox Zoom Stage — width-based zoom prevents top/left clipping */
+#svg-lightbox-stage {
+    display: block;
+    text-align: center;
+}
+#svg-lightbox-stage svg {
+    display: inline-block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    transition: width 0.2s ease;
+}
+.zoomable-svg { cursor: zoom-in; }
+
+/* Engineering Theory Tables inside Lessons */
+.eng-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+}
+.eng-table th, .eng-table td {
+    border: 1px solid #E2E8F0;
+    padding: 0.45rem 0.65rem;
+    text-align: left;
+}
+.eng-table th {
+    background: #F1F5F9;
+    font-weight: 700;
+    color: #0F172A;
+}
+html.dark .eng-table th { background: #1E293B; color: #F8FAFC; border-color: #334155; }
+html.dark .eng-table td { border-color: #334155; color: #CBD5E1; }
+
+/* Jump-to-Section Sticky Bar */
+.jump-pill {
+    transition: all 0.15s ease;
+}
+.jump-pill:hover {
+    transform: translateY(-1px);
+}
