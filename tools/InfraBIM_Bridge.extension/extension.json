@@ -1,0 +1,13 @@
+{
+    "builtin": "False",
+    "default_enabled": "True",
+    "type": "extension",
+    "rocket_mode_compatible": "True",
+    "name": "InfraBIM Bridge",
+    "description": "Bo 8 cong cu pyRevit tu dong hoa BIM Cau Duong Viet Nam (VN-2000, CAD-to-Bridge, Da ke goi, Mat cat Tru xien, Van khuon Boolean, Auto-Join & QA/QC BOQ) tuong thich Revit 2024-2027.",
+    "author": "InfraBIM Pro Academy (Dat Nguyen)",
+    "author_profile": "https://infrabim.netlify.app/",
+    "url": "https://github.com/datnguyenwork86-max/infrabim-pro-academy",
+    "website": "https://infrabim.netlify.app/",
+    "dependencies": []
+}

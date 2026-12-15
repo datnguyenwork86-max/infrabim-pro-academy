@@ -1,0 +1,4 @@
+title: "04. Tính Đá Kê\nGối & Sole Plate"
+tooltip: "Tính tự động cao độ Đá kê gối Z_Pedestal & H_Pedestal (mm) bù siêu cao ic%, tự cộng bản thép vát Sole Plate khi dốc dọc > 1%, kiểm tra TCVN 11823 (150–600mm), đẩy vào Revit và xuất CSV trắc đạc."
+author: "InfraBIM Pro Academy"
+context: doc-project

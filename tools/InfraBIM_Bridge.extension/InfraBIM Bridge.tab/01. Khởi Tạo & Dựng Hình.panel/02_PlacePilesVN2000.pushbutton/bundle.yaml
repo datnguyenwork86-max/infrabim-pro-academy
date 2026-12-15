@@ -1,0 +1,4 @@
+title: "02. Đặt Cọc/Trụ\nVN-2000 CSV"
+tooltip: "Đọc file CSV tọa độ VN-2000 (UTF-8 BOM), tự động hoán đổi East_Y→X & North_X→Y qua GetTotalTransform(), đặt hàng loạt Cọc/Trụ, xoay góc Azimuth + Skew và gán WBS."
+author: "InfraBIM Pro Academy"
+context: doc-project

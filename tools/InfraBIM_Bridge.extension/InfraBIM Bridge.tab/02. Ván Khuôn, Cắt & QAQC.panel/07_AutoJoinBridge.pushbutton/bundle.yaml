@@ -1,0 +1,4 @@
+title: "07. Auto-Join\nKết Cấu Cầu"
+tooltip: "Tự động Join & SwitchJoinOrder kết cấu Cầu theo thứ tự ưu tiên (Móng/Cọc → Thân Trụ/Mố → Xà mũ/Dầm → Bản mặt cầu) chống tính đúp BOQ, gắn IFailuresPreprocessor nuốt cảnh báo và gộp 1 bước Undo."
+author: "InfraBIM Pro Academy"
+context: doc-project

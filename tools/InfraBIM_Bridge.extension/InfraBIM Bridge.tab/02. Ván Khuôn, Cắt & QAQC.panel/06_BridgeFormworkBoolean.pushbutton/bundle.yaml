@@ -1,0 +1,4 @@
+title: "06. Ván Khuôn\nBoolean 3D"
+tooltip: "Bóc diện tích ván khuôn Cầu (m²) chính xác bằng FaceNormal + BooleanOperationsUtils (trừ tiếp xúc Xà mũ – Thân trụ), ghi HTC_Formwork_m2, tùy chọn tạo DirectShape kiểm toán TVGS & xuất CSV."
+author: "InfraBIM Pro Academy"
+context: doc-project

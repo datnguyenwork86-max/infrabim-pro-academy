@@ -1,0 +1,17 @@
+# This is a Revit shared parameter file — InfraBIM Pro Standard v3.5 (Read-Only on CDE)
+*META	VERSION	MINVERSION
+META	2	1
+*GROUP	ID	NAME
+GROUP	1	InfraBIM_ISO19650_WBS_BOQ
+GROUP	2	InfraBIM_Bridge_Survey_Formwork
+*PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000001	HTC_Uniclass_Ss	TEXT		1	1	Uniclass 2015 System Code (ISO 19650)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000002	HTC_WBS_PourSeq	TEXT		1	1	WBS Pour Sequence Join Key for 4D/5D	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000003	HTC_Concrete_Grade	TEXT		1	1	Concrete Grade (C10/C25/C30/C35/C50)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000004	HTC_Host_Vol_m3	NUMBER		1	1	Host Concrete Volume (m3) for Rebar Ratio QA/QC	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000005	HTC_QAQC_Status	TEXT		1	1	QA/QC Approval Status (WIP/PASSED/HOLD)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000006	HTC_Formwork_m2	NUMBER		2	1	Net Bridge Formwork Area (m2) via Boolean FaceNormal	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000007	HTC_VN2000_East_Y	TEXT		2	1	VN-2000 Easting Y Coordinate (m)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000008	HTC_VN2000_North_X	TEXT		2	1	VN-2000 Northing X Coordinate (m)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000009	HTC_Elev_HonDau_Z	TEXT		2	1	Hon Dau Elevation Z (m)	1
+PARAM	8f1c9a01-2b4d-4e6f-9a10-000000000010	H_Pedestal_mm	NUMBER		2	1	Bearing Pedestal Height H_Pedestal (mm)	1
