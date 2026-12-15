@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InfraBIM Pro Academy v3.0 — Nền tảng Tự Học Revit Cầu Đường, 3D IFC 4.3, Dynamo & Kết Cấu</title>
+    <title>InfraBIM Pro Academy v3.5 — Nền tảng Tự Học Revit Cầu Đường, C# .NET 8 API, pyRevit, Dynamo & 3D IFC 4.3</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234338CA'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 40h40M18 40V26c6-6 22-6 28 0v14M32 22v18' stroke='%23fff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -44,10 +44,10 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1">
                         <span class="font-extrabold text-[13px] sm:text-base tracking-tight text-slate-900 whitespace-nowrap">
-                            Infra<span class="text-indigo-600">BIM</span><span class="hidden sm:inline"> Pro</span> <span class="hidden sm:inline text-xs font-bold text-teal-600">v3.0</span>
+                            Infra<span class="text-indigo-600">BIM</span><span class="hidden sm:inline"> Pro</span> <span class="hidden sm:inline text-xs font-bold text-emerald-600">v3.5</span>
                         </span>
                     </div>
-                    <p class="text-[10px] text-slate-500 hidden xl:block truncate">Revit Cầu Đường · Dynamo Hạ tầng · pyRevit API · BIM Coordinator · Building · IFC 4.3</p>
+                    <p class="text-[10px] text-slate-500 hidden xl:block truncate">Revit Cầu Đường · C# .NET 8 Add-in · pyRevit API · Dynamo · Coordinator · Building · IFC 4.3</p>
                 </div>
             </button>
         </div>
@@ -81,7 +81,7 @@
             <div class="hidden xl:flex items-center gap-2 text-xs bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
                 <span class="text-slate-500">Tiến độ:</span>
                 <span id="global-pct" class="font-bold text-indigo-600">0%</span>
-                <span id="global-cnt" class="text-slate-400">(0/76)</span>
+                <span id="global-cnt" class="text-slate-400">(0/94)</span>
                 <div class="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                     <div id="global-bar" class="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-rose-500 transition-all duration-500" style="width:0%"></div>
                 </div>
@@ -128,7 +128,7 @@
                         </div>
                     </div>
                     <h2 class="text-xl font-extrabold pt-1">Đăng nhập Hệ thống Đào tạo</h2>
-                    <p class="text-xs text-slate-300">Mở khóa trọn bộ 6 khóa học · 76 bài thực chiến BIM Cầu Đường, Dynamo, pyRevit &amp; OpenBIM IFC 4.3.</p>
+                    <p class="text-xs text-slate-300">Mở khóa trọn bộ 7 khóa học · 94 bài thực chiến BIM Cầu Đường, C# .NET 8 Add-in, pyRevit, Dynamo &amp; OpenBIM IFC 4.3.</p>
                 </div>
             </div>
             <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
@@ -146,7 +146,7 @@
                     <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập ngay
                 </button>
                 <div id="demo-quick-login" class="pt-3 border-t border-slate-100 text-center space-y-2">
-                    <p class="text-[11px] text-slate-500">Chưa có tài khoản? Liên hệ Giảng viên để nhận <strong>Link kích hoạt tài khoản</strong>, hoặc trải nghiệm trước 8 bài học thử miễn phí trải đều 6 khóa:</p>
+                    <p class="text-[11px] text-slate-500">Chưa có tài khoản? Liên hệ Giảng viên để nhận <strong>Link kích hoạt tài khoản</strong>, hoặc trải nghiệm trước 10 bài học thử miễn phí trải đều đủ 7 khóa:</p>
                     <button type="button" onclick="closeLoginModal(); enterCourse('bridge', '2.0', 'lecture')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
                         <i class="fa-solid fa-unlock mr-1"></i> Vào Học thử Miễn phí ngay (Bài 2.0)
                     </button>
@@ -181,7 +181,7 @@
             <div id="cert-printable" class="p-6 sm:p-9 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white relative border-8 border-double border-amber-400/70 overflow-y-auto">
                 <div class="text-center space-y-3.5">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-widest">
-                        <i class="fa-solid fa-award"></i> InfraBIM Pro Academy v3.0 · SHA-256 Verified
+                        <i class="fa-solid fa-award"></i> InfraBIM Pro Academy v3.5 · SHA-256 Verified
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300 uppercase">Chứng Nhận Hoàn Thành</h2>
                     <p class="text-xs sm:text-sm text-slate-300">Chứng nhận học viên / This certifies that</p>
@@ -217,7 +217,7 @@
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-certificate"></i></div>
                     <div>
-                        <div class="text-sm font-extrabold">Cổng Tra Cứu &amp; Xác Thực Chứng Chỉ v3.0</div>
+                        <div class="text-sm font-extrabold">Cổng Tra Cứu &amp; Xác Thực Chứng Chỉ v3.5</div>
                         <div class="text-[11px] text-slate-400">Kiểm định chữ ký số SHA-256 dành cho Nhà tuyển dụng &amp; LinkedIn</div>
                     </div>
                 </div>
@@ -241,7 +241,7 @@
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div>
                     <div>
-                        <div class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">Trình Xem 3D BIM &amp; Kiểm Định IFC 4.3 / DXF <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">v3.0</span></div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">Trình Xem 3D BIM &amp; Kiểm Định IFC 4.3 / DXF <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">v3.5</span></div>
                         <div class="text-[10px] text-slate-400">Xoay 360° · X-Ray Bê tông · Mô phỏng 4D · Click soi thuộc tính IFC 4.3 · Nạp file .ifc / .dxf thật</div>
                     </div>
                 </div>
@@ -350,22 +350,22 @@
                         <i class="fa-solid fa-route text-amber-400"></i> Lộ trình Thực chiến 20+ Năm Kinh nghiệm Kết Cấu Cầu Đường &amp; Building
                     </span>
                     <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold">
-                        ★ Phiên bản v3.0 · 6 Khóa · 76 Bài · 3D IFC 4.3 Viewer · Chứng chỉ SHA-256
+                        ★ Phiên bản v3.5 · 7 Khóa · 94 Bài · C# .NET 8 Add-in Cầu · 3D IFC 4.3 · Chứng chỉ SHA-256
                     </span>
                 </div>
                 <div class="max-w-4xl space-y-3">
                     <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                        Tự học <span class="text-teal-400">Revit Cầu Đường</span>, <span class="text-purple-400">Dynamo Hạ tầng</span>, <span class="text-indigo-400">pyRevit API</span>, <span class="text-amber-400">BIM Coordinator</span> &amp; <span class="text-rose-400">OpenBIM IFC 4.3</span>
+                        Tự học <span class="text-teal-400">Revit Cầu Đường</span>, <span class="text-emerald-400">C# .NET 8 API</span>, <span class="text-indigo-400">pyRevit</span>, <span class="text-purple-400">Dynamo</span>, <span class="text-amber-400">Coordinator</span> &amp; <span class="text-rose-400">IFC 4.3</span>
                     </h1>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                        Hệ thống <strong class="text-white"><span id="hero-course-count">6</span> khóa học</strong> với <strong class="text-white"><span id="hero-lesson-count">76</span> bài giảng thực chiến</strong> &amp; <strong class="text-amber-300"><span id="hero-quiz-count">228</span> câu hỏi kỹ thuật phân bậc</strong> trên <strong>5 Bộ Hồ sơ Dự án thật &amp; Chuẩn Quốc tế</strong>: Cầu Hố Voi (1×33m), Cầu Suối Chợ N2 (3 nhịp có Trụ T1–T2), Cầu Dầm Thép FHWA, buildingSMART IFC 4.3 &amp; Tháp VNC-TW01 / Autodesk Snowdon Towers.
+                        Hệ thống <strong class="text-white"><span id="hero-course-count">7</span> khóa học</strong> với <strong class="text-white"><span id="hero-lesson-count">94</span> bài giảng thực chiến</strong> &amp; <strong class="text-amber-300"><span id="hero-quiz-count">282</span> câu hỏi kỹ thuật phân bậc</strong> trên <strong>5 Bộ Hồ sơ Dự án thật &amp; Chuẩn Quốc tế</strong>: Cầu Hố Voi (1×33m), Cầu Suối Chợ N2 (Trụ T1–T2), Cầu Dầm Thép FHWA, buildingSMART IFC 4.3 &amp; Tháp VNC-TW01 / Autodesk Snowdon Towers.
                     </p>
                 </div>
 
                 <!-- Hero CTAs -->
                 <div class="flex flex-wrap items-center gap-2.5 pt-1">
                     <button id="hero-primary-cta" onclick="openHeroPrimaryAction()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center gap-2 transition-all">
-                        <i class="fa-solid fa-play"></i> <span id="hero-primary-cta-text">Học thử Miễn phí 6 Khóa (Mở ngay Bài 2.0)</span>
+                        <i class="fa-solid fa-play"></i> <span id="hero-primary-cta-text">Học thử Miễn phí 7 Khóa (Mở ngay Bài 2.0)</span>
                     </button>
                     <button onclick="open3DBimViewer('ho_voi')" class="px-4 py-3 rounded-2xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/40 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
                         <i class="fa-solid fa-cubes text-teal-300"></i> Trình xem 3D Cầu &amp; IFC 4.3
@@ -374,18 +374,19 @@
                         <i class="fa-solid fa-flask text-amber-300"></i> Bridge Simulator Pro (5 Công cụ)
                     </button>
                     <button onclick="downloadCleanStarterPackZip()" class="px-4 py-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
-                        <i class="fa-solid fa-file-zipper text-amber-300"></i> Tải Starter Pack (.zip sạch)
+                        <i class="fa-solid fa-file-zipper text-amber-300"></i> Tải Starter Pack v3.5 (.zip)
                     </button>
                 </div>
 
-                <!-- 6-Course KPI Strip (Uniform height) -->
-                <div class="pt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px] font-semibold">
-                    <div class="px-2.5 py-2 rounded-xl bg-teal-500/20 border border-teal-400/30 text-teal-200 flex items-center justify-center text-center">K2: Cầu Đường (<span id="hero-bridge-count">22</span>)</div>
-                    <div class="px-2.5 py-2 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-200 flex items-center justify-center text-center">K5: Dynamo (10)</div>
-                    <div class="px-2.5 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-center">K1: pyRevit API (12)</div>
-                    <div class="px-2.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-200 flex items-center justify-center text-center">K3: Coordinator (12)</div>
-                    <div class="px-2.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-200 flex items-center justify-center text-center">K4: Building (12)</div>
-                    <div class="px-2.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-200 flex items-center justify-center text-center">K6: IFC 4.3 (8)</div>
+                <!-- 7-Course KPI Strip (Uniform height) -->
+                <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-[11px] font-semibold">
+                    <div class="px-2 py-2 rounded-xl bg-teal-500/20 border border-teal-400/30 text-teal-200 flex items-center justify-center text-center">K2: Cầu Đường (<span id="hero-bridge-count">22</span>)</div>
+                    <div class="px-2 py-2 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-200 flex items-center justify-center text-center">K5: Dynamo (10)</div>
+                    <div class="px-2 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-center">K1: pyRevit (<span id="hero-pyrevit-count">18</span>)</div>
+                    <div class="px-2 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 flex items-center justify-center text-center">K7: C# .NET 8 (<span id="hero-csharp-count">12</span>)</div>
+                    <div class="px-2 py-2 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-200 flex items-center justify-center text-center">K3: Coordinator (12)</div>
+                    <div class="px-2 py-2 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-200 flex items-center justify-center text-center">K4: Building (12)</div>
+                    <div class="px-2 py-2 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-200 flex items-center justify-center text-center">K6: IFC 4.3 (8)</div>
                 </div>
             </div>
         </div>
@@ -400,26 +401,27 @@
                 <div class="flex flex-wrap gap-2">
                     <button onclick="selectCareerTrack('starter')" data-track="starter" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs">1. Mới học Revit Cầu Đường</button>
                     <button onclick="selectCareerTrack('transition')" data-track="transition" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">2. Từ Dân dụng → Cầu Đường &amp; Dynamo</button>
-                    <button onclick="selectCareerTrack('lead')" data-track="lead" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">3. Senior → Coordinator &amp; IFC 4.3</button>
+                    <button onclick="selectCareerTrack('lead')" data-track="lead" class="career-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200">3. Senior → C# API, Coordinator &amp; IFC 4.3</button>
                 </div>
             </div>
             <div id="career-path-body" class="space-y-3 pt-2 border-t border-slate-100"></div>
         </div>
 
-        <!-- Filter Pills (6 Courses) -->
+        <!-- Filter Pills (7 Courses) -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-                <button id="lib-filter-all" onclick="filterLibrary('all')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs" data-f="all">Tất cả (6 Khóa · 76 Bài)</button>
+                <button id="lib-filter-all" onclick="filterLibrary('all')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs" data-f="all">Tất cả (7 Khóa · 94 Bài)</button>
                 <button onclick="filterLibrary('bridge')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-teal-50 text-slate-700 border border-slate-200" data-f="bridge">Revit Cầu Đường</button>
                 <button onclick="filterLibrary('dynamo')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-purple-50 text-slate-700 border border-slate-200" data-f="dynamo">Dynamo Cầu Đường</button>
                 <button onclick="filterLibrary('pyrevit')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200" data-f="pyrevit">pyRevit API</button>
+                <button onclick="filterLibrary('csharp_api')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200" data-f="csharp_api">C# .NET 8 Add-in Cầu</button>
                 <button onclick="filterLibrary('advanced_infra')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 border border-slate-200" data-f="advanced_infra">Cầu Đặc Biệt &amp; IFC 4.3</button>
                 <button onclick="filterLibrary('coord')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-amber-50 text-slate-700 border border-slate-200" data-f="coord">BIM Coordinator</button>
                 <button onclick="filterLibrary('building')" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-sky-50 text-slate-700 border border-slate-200" data-f="building">Kết cấu Building</button>
             </div>
         </div>
 
-        <!-- 6 Course Cards Grid -->
+        <!-- 7 Course Cards Grid -->
         <div id="library-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
@@ -431,7 +433,7 @@
         <aside id="course-sidebar" class="fixed lg:sticky top-[57px] left-0 z-30 h-[calc(100vh-57px)] w-80 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
             <div class="p-3.5 border-b border-slate-100 bg-slate-50/90 space-y-2.5">
                 <button onclick="openGlobalView('library')" class="text-xs font-bold text-slate-600 hover:text-indigo-600 flex items-center gap-1.5 transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> Quay lại Thư viện 6 Khóa học
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại Thư viện 7 Khóa học
                 </button>
                 <div>
                     <div id="sb-course-badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-1">KHÓA HỌC</div>
@@ -478,7 +480,7 @@
                 <div id="guest-preview-banner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-unlock-keyhole text-amber-300"></i>
-                        <span><strong>Chế độ Học thử Miễn phí:</strong> Bạn đang trải nghiệm bài học mở khóa miễn phí (8 bài trải đều đủ 6 khóa &amp; Bridge Simulator). Đăng nhập để mở khóa trọn bộ 76 bài!</span>
+                        <span><strong>Chế độ Học thử Miễn phí:</strong> Bạn đang trải nghiệm bài học mở khóa miễn phí (10 bài trải đều đủ 7 khóa &amp; Bridge Simulator). Đăng nhập để mở khóa trọn bộ 94 bài!</span>
                     </div>
                     <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl bg-white text-teal-800 font-extrabold hover:bg-amber-50 shrink-0">Đăng nhập mở khóa</button>
                 </div>
@@ -674,7 +676,7 @@
                             </div>
                             <div id="vp-studio-hint-bar" class="hidden pt-2 border-t border-slate-800 space-y-2 text-[11px] text-slate-300">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-sky-300 font-bold"><i class="fa-solid fa-microphone-lines mr-1"></i>Giọng đọc Tiếng Việt (76/76 bài):</span>
+                                    <span class="text-sky-300 font-bold"><i class="fa-solid fa-microphone-lines mr-1"></i>Giọng đọc Tiếng Việt (94/94 bài):</span>
                                     <select id="vp-voice-select" onchange="onVoiceSelectChange(this.value)" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-[11px] max-w-[260px]" aria-label="Chọn giọng đọc Tiếng Việt">
                                         <option value="">Giọng mặc định trình duyệt (vi-VN)</option>
                                     </select>
@@ -839,10 +841,10 @@
             <div>
                 <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Global Assignment Hub</span>
                 <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Trung tâm Bảng điểm &amp; Nộp bài Toàn hệ thống</h2>
-                <p id="ghub-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Quản lý tiến độ và điểm số <span id="ghub-total-lessons">76</span> bài tập thực hành xuyên suốt <span id="ghub-total-courses">6</span> khóa học.</p>
+                <p id="ghub-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Quản lý tiến độ và điểm số <span id="ghub-total-lessons">94</span> bài tập thực hành xuyên suốt <span id="ghub-total-courses">7</span> khóa học.</p>
             </div>
             <div class="grid grid-cols-3 gap-3">
-                <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Đạt chuẩn (>=80)</div><div id="ghub-passed" class="text-lg font-extrabold text-emerald-600">0 / 76</div></div>
+                <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Đạt chuẩn (>=80)</div><div id="ghub-passed" class="text-lg font-extrabold text-emerald-600">0 / 94</div></div>
                 <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Điểm TB</div><div id="ghub-avg" class="text-lg font-extrabold text-indigo-600">0</div></div>
                 <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Khóa cao nhất</div><div id="ghub-top" class="text-lg font-extrabold text-amber-600">0%</div></div>
             </div>
@@ -850,13 +852,14 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-2">
-                <button id="hub-fbtn-all" onclick="setHubFilter('all')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white" data-f="all">Tất cả</button>
-                <button id="hub-fbtn-bridge" onclick="setHubFilter('bridge')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="bridge">K2: Cầu Đường</button>
-                <button id="hub-fbtn-dynamo" onclick="setHubFilter('dynamo')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="dynamo">K5: Dynamo</button>
-                <button id="hub-fbtn-pyrevit" onclick="setHubFilter('pyrevit')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="pyrevit">K1: pyRevit</button>
-                <button id="hub-fbtn-advanced_infra" onclick="setHubFilter('advanced_infra')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="advanced_infra">K6: Cầu Lớn &amp; IFC</button>
-                <button id="hub-fbtn-coord" onclick="setHubFilter('coord')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="coord">K3: Coordinator</button>
-                <button id="hub-fbtn-building" onclick="setHubFilter('building')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="building">K4: Building</button>
+                <button id="hub-fbtn-all" onclick="setHubFilter('all')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white" data-f="all">Tất cả (94 bài)</button>
+                <button id="hub-fbtn-bridge" onclick="setHubFilter('bridge')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="bridge">K2: Cầu Đường (22)</button>
+                <button id="hub-fbtn-dynamo" onclick="setHubFilter('dynamo')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="dynamo">K5: Dynamo (10)</button>
+                <button id="hub-fbtn-pyrevit" onclick="setHubFilter('pyrevit')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="pyrevit">K1: pyRevit (18)</button>
+                <button id="hub-fbtn-csharp_api" onclick="setHubFilter('csharp_api')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="csharp_api">K7: C# .NET 8 (12)</button>
+                <button id="hub-fbtn-advanced_infra" onclick="setHubFilter('advanced_infra')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="advanced_infra">K6: Cầu Lớn &amp; IFC (8)</button>
+                <button id="hub-fbtn-coord" onclick="setHubFilter('coord')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="coord">K3: Coordinator (12)</button>
+                <button id="hub-fbtn-building" onclick="setHubFilter('building')" class="hub-fbtn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-f="building">K4: Building (12)</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 <button onclick="openCertVerifyModal()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition-colors"><i class="fa-solid fa-certificate"></i> Tra cứu Chứng chỉ</button>
@@ -883,13 +886,13 @@
         </div>
     </section>
 
-    <!-- VIEW 4: ADMIN ACCOUNT MANAGEMENT & FIREBASE CLOUD (6 COURSES K1-K6) -->
+    <!-- VIEW 4: ADMIN ACCOUNT MANAGEMENT & FIREBASE CLOUD (7 COURSES K1-K7) -->
     <section id="view-admin" class="global-view hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold">Admin Control Panel v3.0</span>
-                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Quản trị Tài khoản (6 Khóa học) &amp; Firebase Cloud</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Cấp tài khoản, phân quyền từng khóa học (K1–K6), cài hạn sử dụng và gắn link video thực tế.</p>
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold">Admin Control Panel v3.5</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Quản trị Tài khoản (7 Khóa học) &amp; Firebase Cloud</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Cấp tài khoản, phân quyền từng khóa học (K1–K7), cài hạn sử dụng và gắn link video thực tế.</p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Tổng TK</div><div id="adm-kpi-total" class="text-lg font-extrabold text-slate-900">0</div></div>
@@ -920,7 +923,7 @@
                     <div><label class="font-bold block mb-1">Hạn sử dụng (tùy chọn)</label><input id="adm-u-exp" type="date" class="w-full p-2.5 rounded-xl border border-slate-300"></div>
                 </div>
                 <div class="space-y-1.5">
-                    <div class="text-xs font-bold text-slate-700">Phân quyền truy cập 6 khóa học (K1–K6):</div>
+                    <div class="text-xs font-bold text-slate-700">Phân quyền truy cập 7 khóa học (K1–K7):</div>
                     <div class="flex flex-wrap gap-2.5 text-xs">
                         <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-pyrevit" checked class="accent-indigo-600"> K1: pyRevit Hạ tầng</label>
                         <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-bridge" checked class="accent-teal-600"> K2: Revit Cầu Đường</label>
@@ -928,6 +931,7 @@
                         <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-building" class="accent-sky-600"> K4: Kết cấu Building</label>
                         <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-dynamo" checked class="accent-purple-600"> K5: Dynamo Cầu Đường</label>
                         <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" id="adm-c-advanced_infra" class="accent-rose-600"> K6: Cầu Đặc Biệt &amp; IFC 4.3</label>
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 cursor-pointer"><input type="checkbox" id="adm-c-csharp_api" checked class="accent-emerald-600"> K7: C# .NET 8 Add-in Cầu</label>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1028,7 +1032,7 @@ service cloud.firestore {
                     <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-base"></i></div>
                     <div class="min-w-0">
                         <div class="text-xs font-extrabold flex items-center gap-1.5 flex-wrap">Trợ lý AI InfraBIM <span id="ai-mode-badge" class="px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-300/40 text-[9px] font-bold text-emerald-200 uppercase">EXPERT LOCAL</span></div>
-                        <div id="ai-context-pill" class="text-[10px] text-indigo-100 truncate">Sẵn sàng hỗ trợ 6 khóa · 76 bài học</div>
+                        <div id="ai-context-pill" class="text-[10px] text-indigo-100 truncate">Sẵn sàng hỗ trợ 7 khóa · 94 bài học</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -1058,13 +1062,13 @@ service cloud.firestore {
 
             <div id="ai-quick-chips" class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0">
                 <button onclick="sendQuickAI('Công thức tính cao độ đá kê gối bù siêu cao?')" class="px-2.5 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-700 text-[11px] font-semibold">Đá kê gối?</button>
-                <button onclick="sendQuickAI('Luồng Civil 3D sang InfraWorks sang Revit như thế nào?')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">InfraWorks?</button>
-                <button onclick="sendQuickAI('Bí quyết Lacing và góc Azimuth trong Dynamo cầu đường?')" class="px-2.5 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-semibold">Dynamo Lacing?</button>
+                <button onclick="sendQuickAI('Cấu hình Multi-target .csproj net48 và net8.0-windows cho Revit 2024-2027?')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold">C# .NET 8?</button>
+                <button onclick="sendQuickAI('Thuật toán tính ván khuôn Xà mũ Trụ T1 bằng FaceNormal và BooleanOperationsUtils?')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">Ván khuôn C#?</button>
                 <button onclick="sendQuickAI('Tóm tắt trọng tâm bài học này')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-semibold">Tóm tắt bài này</button>
             </div>
 
             <form onsubmit="handleAIChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
-                <input id="ai-chat-input" type="text" placeholder="Hỏi về Đá kê gối, Dynamo, Cầu thép, IFC 4.3, pyRevit..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 focus:bg-white border border-slate-200 focus:border-indigo-400 focus:outline-none text-xs text-slate-800" autocomplete="off">
+                <input id="ai-chat-input" type="text" placeholder="Hỏi về Đá kê gối, C# .NET 8 API, Ván khuôn, Dynamo, IFC 4.3, pyRevit..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 focus:bg-white border border-slate-200 focus:border-indigo-400 focus:outline-none text-xs text-slate-800" autocomplete="off">
                 <button id="ai-send-btn" type="submit" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-xs"><i class="fa-solid fa-paper-plane text-xs"></i></button>
             </form>
         </div>
@@ -1085,6 +1089,8 @@ service cloud.firestore {
     <script src="./js/upgrades-content.js"></script>
     <script src="./js/upgrades-v25-content.js"></script>
     <script src="./js/upgrades-v25-inputs.js"></script>
+    <script src="./js/courses-v35-k1-deep.js"></script>
+    <script src="./js/courses-v35-k7-csharp.js"></script>
     <script src="./js/upgrades-v25-quizzes.js"></script>
     <script src="./js/projects-and-labs.js"></script>
     <script src="./js/ai-tutor.js"></script>

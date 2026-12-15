@@ -72,8 +72,8 @@ function safeSet(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
 }
 
-const ALL_COURSE_IDS = ['pyrevit', 'bridge', 'coord', 'building', 'dynamo', 'advanced_infra'];
-const FREE_PREVIEW_KEYS = ['bridge:2.0', 'bridge:2.1', 'bridge:2.5', 'dynamo:5.1', 'pyrevit:1.1', 'coord:3.1', 'building:4.1', 'advanced_infra:6.1'];
+const ALL_COURSE_IDS = ['pyrevit', 'bridge', 'coord', 'building', 'dynamo', 'advanced_infra', 'csharp_api'];
+const FREE_PREVIEW_KEYS = ['bridge:2.0', 'bridge:2.1', 'bridge:2.5', 'dynamo:5.1', 'pyrevit:1.0', 'pyrevit:1.1', 'csharp_api:7.1', 'coord:3.1', 'building:4.1', 'advanced_infra:6.1'];
 
 const DEFAULT_ACCOUNTS = [
     { name: 'Admin Đạt Nguyễn', email: 'datnguyenwork86@gmail.com', passHash: '69c0006f1008b55ead84b28ac34b9c6411f960c6a77bb58dbd26332fb7d7ff18', role: 'admin', active: true, expiresAt: '', courses: [...ALL_COURSE_IDS] }
@@ -259,7 +259,7 @@ function updateHeroAuthCTA() {
             ctaTxt.textContent = 'Vào học ngay: Khóa 2 · Revit Cầu Đường (Bài 2.0)';
         }
     } else {
-        ctaTxt.textContent = 'Học thử Miễn phí 6 Khóa (Mở ngay Bài 2.0)';
+        ctaTxt.textContent = 'Học thử Miễn phí 7 Khóa (Mở ngay Bài 2.0)';
     }
 }
 
@@ -312,7 +312,7 @@ function logoutUser() {
     updateHeaderAuthUI();
     const pw = document.getElementById('login-password'); if (pw) pw.value = '';
     openGlobalView('library');
-    showToast('Đã đăng xuất. Bạn vẫn có thể học thử miễn phí 8 bài trải đều 6 khóa.');
+    showToast('Đã đăng xuất. Bạn vẫn có thể học thử miễn phí 10 bài trải đều đủ 7 khóa.');
 }
 
 // =============================================================================
@@ -344,6 +344,8 @@ function syncDynamicCounts() {
     setText('hero-lesson-count', totalLessons);
     setText('hero-quiz-count', totalQuizzes);
     setText('hero-bridge-count', countsById.bridge || 0);
+    setText('hero-pyrevit-count', countsById.pyrevit || 0);
+    setText('hero-csharp-count', countsById.csharp_api || 0);
     setText('lib-filter-all', `Tất cả (${totalCourses} Khóa · ${totalLessons} Bài)`);
     setText('ghub-total-lessons', totalLessons);
     setText('ghub-total-courses', totalCourses);
@@ -356,6 +358,7 @@ function syncDynamicCounts() {
     setText('hub-fbtn-building', `K4: Building (${countsById.building || 0})`);
     setText('hub-fbtn-dynamo', `K5: Dynamo (${countsById.dynamo || 0})`);
     setText('hub-fbtn-advanced_infra', `K6: Cầu Lớn & IFC (${countsById.advanced_infra || 0})`);
+    setText('hub-fbtn-csharp_api', `K7: C# .NET 8 (${countsById.csharp_api || 0})`);
 }
 
 function getBestScore(cId, lId) {
@@ -509,15 +512,15 @@ const CAREER_PATHS = {
         ctaCourse: 'bridge', ctaLesson: '2.5', ctaText: 'Học thử Bài 2.5 Rebar (Miễn phí)'
     },
     lead: {
-        title: 'BIM Senior muốn lên BIM Coordinator / Principal Infra BIM Quốc tế',
-        desc: 'Tự động hóa doanh nghiệp với pyRevit API, làm chủ quản trị ISO 19650 CDE, Cầu dây văng, Midas/SOFiSTiK & OpenBIM IFC 4.3.',
+        title: 'BIM Senior muốn lên BIM Dev (C# .NET 8) / Coordinator / Principal Infra BIM',
+        desc: 'Tự động hóa doanh nghiệp bằng pyRevit (18 bài) & C# .NET 8 Add-in Cầu Đường (12 bài), quản trị ISO 19650 CDE, Cầu dây văng & OpenBIM IFC 4.3.',
         steps: [
-            { c: 'pyrevit', l: '1.1', label: '1. Khóa 1: pyRevit & Revit API Hạ tầng (12 Bài)' },
+            { c: 'pyrevit', l: '1.0', label: '1. Khóa 1: pyRevit & Revit API Cầu Đường (18 Bài sâu)' },
             { c: 'coord', l: '3.1', label: '2. Khóa 3: BIM Coordinator ISO 19650 & 4D/5D (12 Bài)' },
             { c: 'advanced_infra', l: '6.1', label: '3. Khóa 6: Cầu Dây Văng, Midas/SBIM & IFC 4.3 (8 Bài)' },
-            { c: 'advanced_infra', l: '6.8', label: '4. Hoàn thiện Đồ án Capstone 8 Cổng Nghiệm Thu' }
+            { c: 'csharp_api', l: '7.1', label: '4. Khóa 7: C# .NET 8 Add-in Cầu Đường Thương Mại (12 Bài)' }
         ],
-        ctaCourse: 'bridge', ctaLesson: '2.1', ctaText: 'Học thử Bài 2.1 Federated Model'
+        ctaCourse: 'csharp_api', ctaLesson: '7.1', ctaText: 'Học thử Bài 7.1 C# .NET 8 (Miễn phí)'
     }
 };
 
@@ -595,7 +598,8 @@ function renderLibrary() {
         amber: { bar: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200', btn: 'bg-amber-600 hover:bg-amber-700', iconBg: 'bg-amber-500' },
         sky: { bar: 'bg-sky-600', badge: 'bg-sky-50 text-sky-700 border-sky-200', btn: 'bg-sky-600 hover:bg-sky-700', iconBg: 'bg-sky-600' },
         purple: { bar: 'bg-purple-600', badge: 'bg-purple-50 text-purple-700 border-purple-200', btn: 'bg-purple-600 hover:bg-purple-700', iconBg: 'bg-purple-600' },
-        rose: { bar: 'bg-rose-600', badge: 'bg-rose-50 text-rose-700 border-rose-200', btn: 'bg-rose-600 hover:bg-rose-700', iconBg: 'bg-rose-600' }
+        rose: { bar: 'bg-rose-600', badge: 'bg-rose-50 text-rose-700 border-rose-200', btn: 'bg-rose-600 hover:bg-rose-700', iconBg: 'bg-rose-600' },
+        emerald: { bar: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', btn: 'bg-emerald-600 hover:bg-emerald-700', iconBg: 'bg-emerald-600' }
     };
 
     const list = COURSES.filter(c => libFilter === 'all' || c.id === libFilter);
@@ -683,7 +687,7 @@ function enterCourse(cId, lId = null, targetTab = 'lecture') {
     let targetLessonId = lId || (hasCourseAccess(cId) ? flat[0].lesson.id : (getFirstFreeLessonForCourse(cId) || flat[0].lesson.id));
 
     if (!canAccessLesson(cId, targetLessonId)) {
-        openLoginModal(`Bài ${targetLessonId} thuộc khóa "${course.shortTitle}" dành cho học viên đã kích hoạt tài khoản. (Bạn có thể học thử miễn phí 8 bài trải đều đủ 6 khóa và dùng Bridge Simulator!)`);
+        openLoginModal(`Bài ${targetLessonId} thuộc khóa "${course.shortTitle}" dành cho học viên đã kích hoạt tài khoản. (Bạn có thể học thử miễn phí 10 bài trải đều đủ 7 khóa và dùng Bridge Simulator!)`);
         return;
     }
 
@@ -730,9 +734,9 @@ function renderCourseSidebar() {
     const done = flat.filter(x => completedSet.includes(lessonKey(c.id, x.lesson.id))).length;
     const pct = Math.round((done / flat.length) * 100);
 
-    const badgeColors = { indigo: 'bg-indigo-100 text-indigo-700', teal: 'bg-teal-100 text-teal-700', amber: 'bg-amber-100 text-amber-800', sky: 'bg-sky-100 text-sky-700', purple: 'bg-purple-100 text-purple-700', rose: 'bg-rose-100 text-rose-700' };
-    const barColors = { indigo: 'bg-indigo-600', teal: 'bg-teal-600', amber: 'bg-amber-500', sky: 'bg-sky-600', purple: 'bg-purple-600', rose: 'bg-rose-600' };
-    const activeBg = { indigo: 'bg-indigo-600', teal: 'bg-teal-600', amber: 'bg-amber-600', sky: 'bg-sky-600', purple: 'bg-purple-600', rose: 'bg-rose-600' };
+    const badgeColors = { indigo: 'bg-indigo-100 text-indigo-700', teal: 'bg-teal-100 text-teal-700', amber: 'bg-amber-100 text-amber-800', sky: 'bg-sky-100 text-sky-700', purple: 'bg-purple-100 text-purple-700', rose: 'bg-rose-100 text-rose-700', emerald: 'bg-emerald-100 text-emerald-800' };
+    const barColors = { indigo: 'bg-indigo-600', teal: 'bg-teal-600', amber: 'bg-amber-500', sky: 'bg-sky-600', purple: 'bg-purple-600', rose: 'bg-rose-600', emerald: 'bg-emerald-600' };
+    const activeBg = { indigo: 'bg-indigo-600', teal: 'bg-teal-600', amber: 'bg-amber-600', sky: 'bg-sky-600', purple: 'bg-purple-600', rose: 'bg-rose-600', emerald: 'bg-emerald-600' };
 
     const bEl = document.getElementById('sb-course-badge');
     bEl.textContent = c.badge;
@@ -798,7 +802,7 @@ function renderCourseSidebar() {
 
 function selectLesson(lId) {
     if (!canAccessLesson(activeCourseId, lId)) {
-        openLoginModal(`Bài ${lId} yêu cầu đăng nhập tài khoản học viên. Bạn có thể học thử miễn phí 8 bài trải đều đủ 6 khóa hoặc đăng nhập để mở khóa toàn bộ 76 bài!`);
+        openLoginModal(`Bài ${lId} yêu cầu đăng nhập tài khoản học viên. Bạn có thể học thử miễn phí 10 bài trải đều đủ 7 khóa hoặc đăng nhập để mở khóa toàn bộ 94 bài!`);
         return;
     }
     stopVideo();
@@ -1666,7 +1670,7 @@ function renderGlobalHub() {
     document.getElementById('ghub-avg').textContent = scoredCnt ? Math.round(scoreSum / scoredCnt) : 0;
     document.getElementById('ghub-top').textContent = `${topCoursePct}%`;
     const filtered = all.filter(item => hubFilter === 'all' || item.course.id === hubFilter);
-    const tagColors = { indigo: 'bg-indigo-100 text-indigo-700', teal: 'bg-teal-100 text-teal-700', amber: 'bg-amber-100 text-amber-800', sky: 'bg-sky-100 text-sky-700', purple: 'bg-purple-100 text-purple-700', rose: 'bg-rose-100 text-rose-700' };
+    const tagColors = { indigo: 'bg-indigo-100 text-indigo-700', teal: 'bg-teal-100 text-teal-700', amber: 'bg-amber-100 text-amber-800', sky: 'bg-sky-100 text-sky-700', purple: 'bg-purple-100 text-purple-700', rose: 'bg-rose-100 text-rose-700', emerald: 'bg-emerald-100 text-emerald-800' };
     document.getElementById('ghub-tbody').innerHTML = filtered.map(item => {
         const key = lessonKey(item.course.id, item.lesson.id);
         const hist = submissionsMap[key] || [];
@@ -1681,7 +1685,7 @@ function renderGlobalHub() {
 function toggleCourseSidebar() { document.getElementById('course-sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.toggle('hidden'); }
 function closeMobileSidebar() { if (window.innerWidth < 1024) { document.getElementById('course-sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); } }
 function resetAllProgress() {
-    if (!window.confirm('Bạn có chắc chắn muốn XÓA TOÀN BỘ tiến độ học tập, điểm số Quiz, QA/QC và lịch sử nộp bài của tất cả 76 bài học không? Hành động này không thể hoàn tác.')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn XÓA TOÀN BỘ tiến độ học tập, điểm số Quiz, QA/QC và lịch sử nộp bài của tất cả 94 bài học không? Hành động này không thể hoàn tác.')) return;
     completedSet = []; submissionsMap = {}; qaqcMap = {}; quizMap = {}; lastVisited = null; saveStorage();
     updateGlobalProgressUI(); updateHeroAuthCTA(); renderLibrary(); renderGlobalHub();
     showToast('Đã đặt lại toàn bộ tiến độ, Quiz, QA/QC và bảng điểm.');
@@ -1727,8 +1731,8 @@ function renderAdminPanel() {
     document.getElementById('adm-kpi-mode').textContent = fbReady ? 'Firebase Cloud' : 'Local Mode';
 
     const allCount = getAllFlat().length;
-    const cLabels = { pyrevit: 'K1', bridge: 'K2', coord: 'K3', building: 'K4', dynamo: 'K5', advanced_infra: 'K6' };
-    const cCols = { pyrevit: 'bg-indigo-100 text-indigo-700', bridge: 'bg-teal-100 text-teal-700', coord: 'bg-amber-100 text-amber-800', building: 'bg-sky-100 text-sky-700', dynamo: 'bg-purple-100 text-purple-700', advanced_infra: 'bg-rose-100 text-rose-700' };
+    const cLabels = { pyrevit: 'K1', bridge: 'K2', coord: 'K3', building: 'K4', dynamo: 'K5', advanced_infra: 'K6', csharp_api: 'K7' };
+    const cCols = { pyrevit: 'bg-indigo-100 text-indigo-700', bridge: 'bg-teal-100 text-teal-700', coord: 'bg-amber-100 text-amber-800', building: 'bg-sky-100 text-sky-700', dynamo: 'bg-purple-100 text-purple-700', advanced_infra: 'bg-rose-100 text-rose-700', csharp_api: 'bg-emerald-100 text-emerald-800' };
 
     document.getElementById('adm-users-tbody').innerHTML = accountsList.map((a, idx) => {
         const uData = safeGet(userDataKey(a.email), {});
@@ -1879,7 +1883,7 @@ function processStudentInviteFromURL() {
 const COURSE_OVERVIEWS = {
     pyrevit: {
         audience: 'Kỹ sư Kết cấu / Cầu Đường / BIM Specialist muốn tự động hóa thao tác lặp bằng Python & Revit API.',
-        duration: '5 Module · 12 Bài thực chiến · Tự xây bộ Extension công ty',
+        duration: '5 Module · 18 Bài thực chiến sâu Cầu Đường (Revit 2024–2027) · Tự xây bộ Extension công ty',
         goals: [
             'Làm chủ Revit API: FilteredElementCollector, Transaction, Feet ↔ mm & ma trận VN-2000 GetTotalTransform().',
             'Tự viết script đặt 28 cọc D1000, rải 16 dầm I33 theo tim cong & cắt mặt cắt trụ xoay xiên.',
@@ -1981,6 +1985,23 @@ const COURSE_OVERVIEWS = {
             'Module 3 (OpenBIM IFC 4.3 & Đồ Án Capstone): Bàn giao chuẩn buildingSMART IFC 4.3 và hoàn thiện 8 Cổng Nghiệm Thu G1→G8.'
         ],
         capstone: 'Đạt chuẩn năng lực Principal Structural/Bridge BIM Engineer — đủ bản lĩnh dẫn dắt dự án hạ tầng quy mô quốc gia & quốc tế.'
+    },
+    csharp_api: {
+        audience: 'Kỹ sư Cầu Đường đã biết Revit/pyRevit muốn lên đẳng cấp BIM Software Engineer, phát triển Add-in C# .NET 8 thương mại chạy từ Revit 2024 đến 2027.',
+        duration: '4 Module · 12 Bài thực chiến 100% Cầu Đường · 4 Đồ án Add-in + Đóng gói .bundle',
+        goals: [
+            'Thiết lập Multi-Target .csproj (net48 + net8.0-windows), thư viện lõi InfraBIM.Core.dll (UnitTypeId, Int64 ElementId.Value) & ISelectionFilter.',
+            'Thiết kế giao diện WPF MVVM, thanh ProgressBar hủy ngang (TransactionGroup), IFailuresPreprocessor Auto-Join Cầu, TreeView đổi tên & DataGrid Filter C30/C50.',
+            'Hoàn thiện 4 Đồ án Add-in C# trên hồ sơ Cầu Hố Voi & Suối Chợ N2: CAD DXF → Cọc/Trụ/BT Lót, Thép Trụ T1 (BarModelDiameter), Ván khuôn Boolean & Auto-Tag VN-2000.',
+            'Làm chủ Dynamic Model Update (IUpdater + JSON), Modeless WPF (IExternalEventHandler), Ribbon IExternalApplication & đóng gói .bundle thương mại.'
+        ],
+        moduleTakeaways: [
+            'Module 1 (Nền tảng C# .NET 8 & Kiến trúc Add-in Cầu): Multi-Target .csproj, Extension Methods Core, LINQ BOQ, ISelectionFilter & Debug Revit.exe.',
+            'Module 2 (WPF MVVM & Xử lý lỗi Production): WindowInteropHelper, ProgressBar + IFailuresPreprocessor Auto-Join, TreeView đổi tên 2-pass & DataGrid Filter.',
+            'Module 3 (4 Đồ án Add-in C# Cầu Đường): CAD DXF → 28 Cọc/Trụ xiên/BT Lót (Floor.Create), Thép 3 vùng Trụ T1, Ván khuôn Boolean DirectShape & Auto-Tag/Dim.',
+            'Module 4 (Thời gian thực & Phát hành Thương mại): IUpdater đồng bộ VN-2000, Modeless WPF ExternalEvent, Ribbon 3 Panel & PackageContents.xml .bundle.'
+        ],
+        capstone: 'Sở hữu trọn bộ InfraBIM_BridgeSuite.bundle chạy 1-click trên Revit 2024–2027, sẵn sàng triển khai nội bộ doanh nghiệp hoặc thương mại hóa trên Autodesk App Store.'
     }
 };
 

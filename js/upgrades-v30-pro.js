@@ -214,7 +214,7 @@
     }
 
     function courseShortTag(cid) {
-        const map = { pyrevit: 'K1PY', bridge: 'K2BR', coord: 'K3CO', building: 'K4BL', dynamo: 'K5DY', advanced_infra: 'K6IF' };
+        const map = { pyrevit: 'K1PY', bridge: 'K2BR', coord: 'K3CO', building: 'K4BL', dynamo: 'K5DY', advanced_infra: 'K6IF', csharp_api: 'K7CS' };
         return map[cid] || 'BIM';
     }
 
@@ -608,17 +608,18 @@
 
         const pack = [
             {
-                path: 'README_HuongDan_StarterPack_v3.0.txt',
+                path: 'README_HuongDan_StarterPack_v3.5.txt',
                 content: [
                     '===================================================================',
-                    'INFRABIM PRO ACADEMY v3.0 — STUDENT STARTER PACK (CLEAN EDITION)',
+                    'INFRABIM PRO ACADEMY v3.5 — STUDENT STARTER PACK (CLEAN EDITION)',
                     '===================================================================',
-                    'Bộ dữ liệu học liệu sạch (0 file rác .bak / plot.log), bao gồm:',
+                    'Bộ dữ liệu học liệu sạch (0 file rác .bak / plot.log), gồm 6 gói:',
                     '01_SharedParameters_And_BOQ/: HTC_SharedParameters.txt, BOQ & WBS mẫu',
                     '02_CauHoVoi_28Piles_VN2000/: CSV 28 cọc VN-2000 + DXF mặt bằng & dầm I33',
                     '03_Dynamo_Graphs_2x_3x/: 6 file .dyn hợp lệ chuẩn Dynamo 2.19/3.x',
-                    '04_pyRevit_Scripts/: Script đặt 28 cọc VN-2000 & Auto-Join Building',
+                    '04_pyRevit_Scripts/: Script sinh Mô hình Lab Cầu + Đặt 28 cọc VN-2000 + Auto-Join',
                     '05_Midas_And_OpenBIM_IFC43/: File Midas .mct chạy thật, Pset TAB & IDS 1.0 (.ids)',
+                    '06_CSharp_Net8_Bridge_Addin/: Multi-target .csproj (R2024-2027), .addin, Core CS, DXF Cầu, Ván khuôn & Thép Trụ T1, PackageContents.xml',
                     '==================================================================='
                 ].join('\n')
             }
@@ -655,14 +656,31 @@
         if (l12 && l12.snippet) pack.push({ path: '04_pyRevit_Scripts/AutoPlace_28Piles_VN2000.py', content: l12.snippet });
         if (l412 && l412.snippet) pack.push({ path: '04_pyRevit_Scripts/AutoJoin_Building_ByLevel.py', content: l412.snippet });
 
+        // Add v3.5 Bridge API Lab & C# .NET 8 Assets
+        if (window.V35_BRIDGE_API_ASSETS) {
+            const b = window.V35_BRIDGE_API_ASSETS;
+            if (b.GENERATE_BRIDGE_TEST_MODEL_PY) pack.push({ path: '04_pyRevit_Scripts/Generate_Bridge_API_TestModel.py', content: b.GENERATE_BRIDGE_TEST_MODEL_PY });
+            if (b.BRIDGE_CAD_DXF) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/input_MatBang_Coc_BeMo_HoVoi_CAD.dxf', content: b.BRIDGE_CAD_DXF });
+            if (b.EXPECTED_BRIDGE_FORMWORK_CSV) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/expected_Bridge_Formwork_SuoiCho.csv', content: b.EXPECTED_BRIDGE_FORMWORK_CSV });
+            if (b.PIER_T1_REBAR_SPECS_CSV) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/pier_T1_rebar_specs.csv', content: b.PIER_T1_REBAR_SPECS_CSV });
+        }
+        if (window.V35_CSHARP_ASSETS) {
+            const c7 = window.V35_CSHARP_ASSETS;
+            if (c7.CSPROJ_MULTI_TARGET) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/InfraBIM_Bridge_Addin.csproj', content: c7.CSPROJ_MULTI_TARGET });
+            if (c7.ADDIN_MANIFEST) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/InfraBIM_BridgeSuite.addin', content: c7.ADDIN_MANIFEST });
+            if (c7.CORE_HELPERS_CS) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/InfraBIM_Core_Helpers_Revit2026.cs', content: c7.CORE_HELPERS_CS });
+            if (c7.PACKAGE_CONTENTS_XML) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/PackageContents.xml', content: c7.PACKAGE_CONTENTS_XML });
+            if (c7.BRIDGE_DMU_JSON) pack.push({ path: '06_CSharp_Net8_Bridge_Addin/bridge_dmu_settings.json', content: c7.BRIDGE_DMU_JSON });
+        }
+
         const blob = createZipBlob(pack);
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'InfraBIM_Student_Starter_Pack_v3.0.zip';
+        a.download = 'InfraBIM_Student_Starter_Pack_v3.5.zip';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast(`Đã đóng gói & tải thành công Student Starter Pack v3.0 (${pack.length} tệp sạch .zip)!`);
+        showToast(`Đã đóng gói & tải thành công Student Starter Pack v3.5 (${pack.length} tệp sạch .zip)!`);
     };
 
     // Auto-check ?verify= URL parameter & pull cloud videos on DOMContentLoaded

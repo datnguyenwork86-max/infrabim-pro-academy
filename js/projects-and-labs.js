@@ -231,7 +231,8 @@ function getLessonContinuity(courseId, lessonId) {
     if (map[key]) return map[key];
     if (courseId === 'dynamo') return { i: 'Bảng tọa độ VN-2000 Cầu Hố Voi / Suối Chợ N2 (CSV/Excel) & Bridge Template Revit', t: 'Xây dựng Graph Dynamo tự động hóa hình học cầu cong, rải cọc/trụ/đá kê gối, địa tầng 3D & đóng gói Dynamo Player', o: 'Bộ công cụ .DYN tái sử dụng cho mọi dự án cầu đường giúp giảm 70% thao tác tay', d: F.f01 };
     if (courseId === 'advanced_infra') return { i: 'Kho mẫu OpenBIM IFC 4.3 buildingSMART (Viadotto Acerno / CBBT) & Cầu Thép FHWA-IF-12-052', t: 'Thực hành chuyên sâu Cầu Dây Văng, Nút giao Corridor, Midas/SOFiSTiK SBIM, Temporary Works 4D, Đốt K0 LOD 400 & IFC 4.3', o: 'Hồ sơ Đồ án Capstone 8 Cổng Nghiệm Thu chuẩn Principal Infra BIM quốc tế', d: F.bsi };
-    if (courseId === 'pyrevit') return { i: 'TOA DO CAU HO VOI.xlsx (28 cọc D1000: 17 cọc M1 + 11 cọc M2 trên hệ VN-2000 thật)', t: 'Viết script Python/pyRevit đặt tự động 28 cọc D1000, rải 16 dầm I33 & tạo mặt cắt Mố M1–M2 Cầu Hố Voi', o: 'Đóng gói tool .pushbutton chạy trực tiếp trên file HTC-BCM-BR-KM13+593_CAUHOVOI.rvt', d: F.f01 };
+    if (courseId === 'pyrevit') return { i: 'TOA DO CAU HO VOI.xlsx (28 cọc D1000) + Mặt bằng CAD DXF Cầu Hố Voi & Suối Chợ N2', t: 'Viết script Python/pyRevit đặt tự động 28 cọc D1000, dựng Cọc/Trụ từ CAD DXF, tính Ván khuôn Boolean, rải 16 dầm I33 & tạo mặt cắt Mố/Trụ xiên', o: 'Đóng gói tool .pushbutton chạy trực tiếp trên file HTC-BCM-BR-KM13+593_CAUHOVOI.rvt (Revit 2024–2027)', d: F.f01 };
+    if (courseId === 'csharp_api') return { i: 'Hồ sơ Cầu Hố Voi 1×33m (01. TONG QUAN, 02. KCPD, 06. THKL) & Cầu Suối Chợ N2 (Trụ T1–T2) + File DXF & Mô hình Lab', t: 'Phát triển Add-in C# .NET 8 Multi-Target (Revit 2024–2027): WPF MVVM/ProgressBar, CAD → Cọc/Trụ/BT Lót, Thép Trụ T1, Ván khuôn Boolean, Auto-Tag VN-2000 & IUpdater', o: 'Đóng gói trọn bộ InfraBIM_BridgeSuite.bundle + Ribbon thương mại cho phòng BIM Cầu Đường', d: F.f06 };
     if (courseId === 'coord') return { i: 'Bộ hồ sơ Cầu Hố Voi (File HTC-BCM-BR-KM13+593_CAUHOVOI-M3-D-ZZ-0001-[A2][C01].rvt + 05.TCTC)', t: 'Quản trị CDE ISO 19650, chạy Clash Detection (Thép mố vs Neo/Khe co giãn/Thoát nước), Audit Health & họp ICE', o: 'Phát hành hồ sơ thi công Cầu Hố Voi trạng thái [A2][C01] sạch 0 lỗi P1', d: F.f07 };
     return { i: 'Hồ sơ Design Basis Tháp VNC-TW01 (25 tầng + 2 hầm) & Dự án mẫu Autodesk Snowdon Towers', t: 'Triển khai kết cấu Building LOD 400, Coupler D32, CBWD MEP, Nhà xưởng Zamil, Scan-to-BIM & Auto-Join BOQ', o: 'Bộ bản vẽ thi công kết cấu & BOQ đối soát kg/m² chuẩn cho nhà cao tầng & công nghiệp', d: F.snow };
 }
@@ -384,6 +385,9 @@ function renderMiniLab(courseId, lessonId) {
     } else if (courseId === 'dynamo') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-base">Mini Lab Dynamo: Đổi Góc Phương Vị Azimuth → Góc Xoay Revit &amp; Trừ Gốc VN-2000</h3><button onclick="switchCourseSubView('sandbox')" class="text-xs font-bold text-purple-600 hover:underline">Mở Dynamo Simulator →</button></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"><div><label class="font-bold">Góc Azimuth (từ Bắc °):</label><input id="ml-dyn-az" type="number" value="65" oninput="calcMiniDynamo()" class="w-full mt-1 p-2 rounded-lg border"></div><div><label class="font-bold">Góc Xiên Skew (°):</label><input id="ml-dyn-sk" type="number" value="15" oninput="calcMiniDynamo()" class="w-full mt-1 p-2 rounded-lg border"></div><div><label class="font-bold">Siêu cao ic (%):</label><input id="ml-dyn-ic" type="number" step="0.5" value="4.0" oninput="calcMiniDynamo()" class="w-full mt-1 p-2 rounded-lg border"></div></div><div id="ml-dyn-out" class="p-3.5 rounded-xl bg-slate-900 text-purple-300 font-mono text-xs leading-relaxed"></div>`;
         calcMiniDynamo();
+    } else if (courseId === 'csharp_api') {
+        box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-base">Mini Lab C# .NET 8: Kiểm Toán Ván Khuôn Xà Mũ (Boolean) &amp; Khe Thép Trụ (BarModelDiameter)</h3><button onclick="switchCourseSubView('sandbox')" class="text-xs font-bold text-emerald-600 hover:underline">Mở Full C# Bridge Lab →</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"><div><label class="font-bold">Dài Xà mũ L (m):</label><input id="ml-cs-l" type="number" step="0.1" value="14.5" oninput="calcMiniCsharp()" class="w-full mt-1 p-2 rounded-lg border"></div><div><label class="font-bold">Rộng B / Cao H (m):</label><input id="ml-cs-b" type="number" step="0.1" value="2.4" oninput="calcMiniCsharp()" class="w-full mt-1 p-2 rounded-lg border"></div><div><label class="font-bold">Cao Xà mũ H (m):</label><input id="ml-cs-h" type="number" step="0.1" value="1.8" oninput="calcMiniCsharp()" class="w-full mt-1 p-2 rounded-lg border"></div><div><label class="font-bold">2 Thân trụ tiếp xúc (m²):</label><input id="ml-cs-ded" type="number" step="0.01" value="9.36" oninput="calcMiniCsharp()" class="w-full mt-1 p-2 rounded-lg border"></div></div><div id="ml-cs-out" class="p-3.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs leading-relaxed"></div>`;
+        calcMiniCsharp();
     } else if (courseId === 'advanced_infra') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-base">Mini Lab OpenBIM: Kiểm Tra Nhanh Clear Spacing Đầm Dùi &amp; Ánh Xạ IFC 4.3</h3><button onclick="switchCourseSubView('sandbox')" class="text-xs font-bold text-rose-600 hover:underline">Mở OpenBIM IFC 4.3 Lab →</button></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"><div><label class="font-bold">Đường kính thép chủ d (mm):</label><select id="ml-adv-d" onchange="calcMiniAdv()" class="w-full mt-1 p-2 rounded-lg border"><option value="25">D25</option><option value="28">D28</option><option value="32" selected>D32</option><option value="36">D36</option><option value="40">D40</option></select></div><div><label class="font-bold">Đá lớn nhất D_max (mm):</label><select id="ml-adv-agg" onchange="calcMiniAdv()" class="w-full mt-1 p-2 rounded-lg border"><option value="20" selected>D_max = 20 mm (Đá 1×2)</option><option value="25">D_max = 25 mm</option><option value="40">D_max = 40 mm</option></select></div><div><label class="font-bold">Khoảng hở thiết kế (mm):</label><input id="ml-adv-sp" type="number" value="65" oninput="calcMiniAdv()" class="w-full mt-1 p-2 rounded-lg border"></div></div><div id="ml-adv-out" class="p-3.5 rounded-xl bg-slate-900 text-rose-200 font-mono text-xs leading-relaxed"></div>`;
         calcMiniAdv();
@@ -686,6 +690,30 @@ function renderCourseSandbox() {
             <div id="dyn-sbx-out" class="p-4 rounded-xl bg-slate-950 text-purple-200 font-mono text-xs space-y-2"></div>
         </div>`;
         runDynamoSandbox();
+    } else if (c.id === 'csharp_api') {
+        document.getElementById('sbx-title').textContent = 'C# .NET 8 Bridge API Lab: Bóc Ván Khuôn Boolean & Kiểm Toán BarModelDiameter Trụ T1';
+        mount.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-layer-group text-emerald-600 mr-1.5"></i>1. Mô Phỏng Ván Khuôn Cầu (FaceNormal + Boolean Difference)</h3>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div><label class="font-bold">Bộ phận Cầu:</label><select id="cs-part" onchange="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border font-semibold"><option value="cap" selected>Xà mũ Trụ T1 (Đứng + Đáy hẫng − 2 thân)</option><option value="foot">Bệ Mố M1 (Chỉ mặt thành đứng)</option><option value="stem">Thân Trụ T1 (Chỉ mặt thành đứng)</option><option value="i33">Dầm I33 (Thành + Đáy − 2 đệm gối)</option></select></div>
+                    <div><label class="font-bold">Dài L (m):</label><input id="cs-l" type="number" step="0.1" value="14.5" oninput="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border font-mono"></div>
+                    <div><label class="font-bold">Rộng B (m):</label><input id="cs-b" type="number" step="0.1" value="2.4" oninput="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border font-mono"></div>
+                    <div><label class="font-bold">Cao H (m):</label><input id="cs-h" type="number" step="0.1" value="1.8" oninput="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border font-mono"></div>
+                </div>
+                <div id="cs-fw-out" class="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed"></div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-code text-indigo-600 mr-1.5"></i>2. Kiểm Định Đường Kính Gân Thực (BarModelDiameter) &amp; Multi-Target .NET 8</h3>
+                <div class="grid grid-cols-3 gap-2.5 text-xs">
+                    <div><label class="font-bold">Cover (mm):</label><input id="cs-cov" type="number" value="50" oninput="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border font-mono"></div>
+                    <div><label class="font-bold">Đai D (mm):</label><select id="cs-st" onchange="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border"><option value="10">D10 (Model 11.5)</option><option value="12" selected>D12 (Model 14.0)</option><option value="16">D16 (Model 18.0)</option></select></div>
+                    <div><label class="font-bold">Thép chủ:</label><select id="cs-mn" onchange="runCsharpSandbox()" class="w-full mt-1 p-2 rounded-lg border"><option value="20">D20 (22.5mm)</option><option value="25" selected>D25 (28.0mm)</option><option value="32">D32 (36.0mm)</option></select></div>
+                </div>
+                <div id="cs-rb-out" class="p-4 rounded-xl bg-slate-50 border text-xs leading-relaxed font-mono"></div>
+            </div>
+        </div>`;
+        runCsharpSandbox();
     } else if (c.id === 'advanced_infra') {
         document.getElementById('sbx-title').textContent = 'OpenBIM IFC 4.3 Lab: Kiểm Tra Ánh Xạ Physical/Spatial IFC 4.3 & Tĩnh Không Cầu Vượt';
         mount.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -1016,3 +1044,55 @@ function cycleClashPrio(idx) {
     clashStates[idx].prio = ord[(ord.indexOf(clashStates[idx].prio) + 1) % 3];
     renderClashMatrixSim();
 }
+
+function calcMiniCsharp() {
+    const L = parseFloat(document.getElementById('ml-cs-l')?.value) || 14.5;
+    const B = parseFloat(document.getElementById('ml-cs-b')?.value) || 2.4;
+    const H = parseFloat(document.getElementById('ml-cs-h')?.value) || 1.8;
+    const ded = parseFloat(document.getElementById('ml-cs-ded')?.value) || 9.36;
+    const sides = 2 * (L + B) * H;
+    const soffit = L * B;
+    const gross = sides + soffit;
+    const net = Math.max(0, gross - ded);
+    const out = document.getElementById('ml-cs-out');
+    if (!out) return;
+    out.innerHTML = `<div>// BridgeFormworkCalculator.ComputeNetFormworkM2() — Revit 2025–2027 (UnitTypeId.SquareMeters)</div>
+        <div>Mặt thành đứng (|Normal.Z| ≤ 0.05): <strong>${sides.toFixed(2)} m²</strong> · Đáy hẫng (Normal.Z &lt; -0.05): <strong>${soffit.toFixed(2)} m²</strong></div>
+        <div>Tổng thô (Gross): <strong>${gross.toFixed(2)} m²</strong> − Trừ tiếp xúc Boolean Difference: <strong class="text-amber-300">${ded.toFixed(2)} m²</strong></div>
+        <div class="text-white font-bold pt-0.5">→ HTC_Formwork_m2 (Net) = <span class="text-emerald-400">${net.toFixed(2)} m²</span> (Đã loại mặt đỉnh Normal.Z &gt; 0.05 ✔)</div>`;
+}
+
+function runCsharpSandbox() {
+    const part = document.getElementById('cs-part')?.value || 'cap';
+    const L = parseFloat(document.getElementById('cs-l')?.value) || 14.5;
+    const B = parseFloat(document.getElementById('cs-b')?.value) || 2.4;
+    const H = parseFloat(document.getElementById('cs-h')?.value) || 1.8;
+    const sides = 2 * (L + B) * H;
+    const includeSoffit = (part === 'cap' || part === 'i33');
+    const soffit = includeSoffit ? (L * B) : 0;
+    const deduct = part === 'cap' ? 9.36 : (part === 'i33' ? 0.98 : 0);
+    const net = Math.max(0, sides + soffit - deduct);
+    const fwOut = document.getElementById('cs-fw-out');
+    if (fwOut) {
+        fwOut.innerHTML = `<div>Rule: ${includeSoffit ? 'normal.Z <= 0.05 (Thành + Đáy)' : 'Math.Abs(normal.Z) <= 0.05 (Chỉ thành đứng)'}</div>
+            <div>Sides: ${sides.toFixed(2)} m² | Soffit: ${soffit.toFixed(2)} m² | Boolean Deduct: -${deduct.toFixed(2)} m²</div>
+            <div class="text-white font-bold mt-1">✔ Net Formwork = <span class="text-emerald-400">${net.toFixed(2)} m²</span> (${(net / 0.09290304).toFixed(1)} ft² internal)</div>`;
+    }
+
+    const cov = parseFloat(document.getElementById('cs-cov')?.value) || 50;
+    const stNom = parseInt(document.getElementById('cs-st')?.value || '12', 10);
+    const mnNom = parseInt(document.getElementById('cs-mn')?.value || '25', 10);
+    const modelMap = { 10: 11.5, 12: 14.0, 16: 18.0, 20: 22.5, 25: 28.0, 32: 36.0 };
+    const dSt = modelMap[stNom] || (stNom * 1.12);
+    const dMn = modelMap[mnNom] || (mnNom * 1.12);
+    const offSt = cov + dSt / 2;
+    const offMn = cov + dSt + dMn / 2;
+    const rbOut = document.getElementById('cs-rb-out');
+    if (rbOut) {
+        rbOut.innerHTML = `<div class="text-emerald-800 font-bold">TargetFrameworks: net48 (R2024) + net8.0-windows (R2025–2027)</div>
+            <div class="mt-1 text-slate-700">• Đai D${stNom} → <strong>BarModelDiameter = ${dSt.toFixed(1)} mm</strong> → Tim đai lùi: <strong>${offSt.toFixed(1)} mm</strong></div>
+            <div class="text-slate-700">• Chủ D${mnNom} → <strong>BarModelDiameter = ${dMn.toFixed(1)} mm</strong> → Tim chủ lùi: <strong>${offMn.toFixed(1)} mm</strong></div>
+            <div class="mt-1 ${cov >= 50 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">${cov >= 50 ? '✔ Đạt lớp bảo vệ cầu tối thiểu TCVN 11823 (Cover ≥ 50 mm) · 0 va chạm gân thép!' : '⚠ Cảnh báo: Cover < 50 mm không đạt chuẩn kết cấu cầu TCVN 11823!'}</div>`;
+    }
+}
+
